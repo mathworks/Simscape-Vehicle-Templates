@@ -1,6 +1,8 @@
 %% Publish Main Model
 bdclose all
 
+publishStart = tic;
+
 cd(fileparts(which('sm_car.slx')))
 cd('Overview')
 
@@ -103,3 +105,4 @@ publish('sm_car_testing_powertrain_configs.m','showCode',true)
 cd(fileparts(which('sm_car_test_gen_data_lut_susp.m')))
 publish('sm_car_test_gen_data_lut_susp.m','showCode',false)
 
+publishDuration = toc(publishStart)
