@@ -9,7 +9,7 @@ To make changes, update the MATLAB code and republish this document.
 <title>Hydropneumatic Suspension, Quarter-Car Model</title>
 <meta name="generator" content="MATLAB 25.2">
 <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
-<meta name="DC.date" content="2026-10-28">
+<meta name="DC.date" content="2026-11-30">
 <meta name="DC.source" content="offroad_ex02_airOilSpring.m">
 <style type="text/css">
 html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
@@ -235,6 +235,12 @@ logsout_Soft_Time  = logsout_Time;
 <h2 id="13">Step 13: Run simulation</h2>
 <p>This can be done from Simulink or from the MATLAB command line.</p>
 <pre class="codeinput">sim(mdl)
+</pre>
+<pre class="codeoutput">Warning: The specified buffer for
+'&lt;a href="matlab:open_and_hilite_hyperlink ('testrig_AirOilPiston_multibody/Inputs/Platform Position/Velocity Signal/Chirp/Transport Delay','error')"&gt;testrig_AirOilPiston_multibody/Inputs/Platform Position/Velocity
+Signal/Chirp/Transport Delay&lt;/a&gt;' was too small. During simulation, the buffer size
+was temporarily increased to 35840. In order to generate code, you need to
+update the buffer size parameter 
 </pre>
 <h2 id="14">Step 14: Explore simulation results</h2>
 <p>Use the Simulink Data Inspector to plot the following quantities:</p>

@@ -25,7 +25,7 @@ set_param('testrig_susp_knc/Axle/Config/Mechanism Configuration',...
 
 % *** Set to "true"  to generate data, 
 % ***        "false" to test using presets on full vehicle
-generateLUTData = false;
+generateLUTData = true;
 
 %% 1. Get motion ratio for damper, spring force (KnC Test)
 %

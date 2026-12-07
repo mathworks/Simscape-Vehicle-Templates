@@ -16,7 +16,7 @@
 % testrig_quarter_car_doublewishbone.slx and
 % testrig_quarter_car_pullrod.slx.
 %
-% Copyright 2024-2025 The MathWorks, Inc.
+% Copyright 2024-2026 The MathWorks, Inc.
 
 %% Quarter-Car Testrig Model
 %
@@ -42,9 +42,9 @@ sm_car_config_variants(mdl);
 % set of data provided, that reference point is on the ground at the
 % point midway between where the left and right tires touch the ground.
 %
-% <matlab:open_system('testrig_quarter_car');open_system('testrig_quarter_car/Linkage/FiveLinkShockFront','force'); Open Subsystem>
+% <matlab:open_system('testrig_quarter_car');open_system('testrig_quarter_car/Linkage/L5%20Slinkf%20Alinkr','force'); Open Subsystem>
 
-open_system('testrig_quarter_car/Linkage/FiveLinkShockFront','force');
+open_system('testrig_quarter_car/Linkage/L5 Slinkf Alinkr','force');
 
 %% Define Sets of Values for Parameter Sweep
 %
