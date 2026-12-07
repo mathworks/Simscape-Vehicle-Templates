@@ -35,6 +35,7 @@ set(gca,'XLim', [0 30])
 
 %% Step 4: Run simulation with nominal damping
 % This can be done from Simulink or from the MATLAB command line.
+close(h1_sm_car_maneuver)
 sim(mdl)
 
 %% Step 5: Explore simulation results in Simulink Data Inspector

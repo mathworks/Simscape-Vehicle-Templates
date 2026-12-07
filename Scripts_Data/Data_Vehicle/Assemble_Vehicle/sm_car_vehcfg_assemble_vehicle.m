@@ -3,7 +3,7 @@ function Vehicle = sm_car_vehcfg_assemble_vehicle(config_set)
 % Cell array config_set:
 %   1. Each row is a configuration option (such as suspension type)
 %   2. First column indicates type of option (such as 'Susp')
-%   3. Second column is the option string (such as DoubleWishbone_default_f)
+%   3. Second column is the option string (such as DwSarmAarm_Sedan_Hamba_f)
 %   4. Third column is 'front' or 'rear
 
 Vehicle = [];
