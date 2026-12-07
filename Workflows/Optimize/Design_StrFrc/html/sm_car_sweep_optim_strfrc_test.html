@@ -9,7 +9,7 @@ To make changes, update the MATLAB code and republish this document.
 <title>Tuning Suspension Hardpoints to Minimize Required Rack Force</title>
 <meta name="generator" content="MATLAB 26.2">
 <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
-<meta name="DC.date" content="2026-11-02">
+<meta name="DC.date" content="2026-11-30">
 <meta name="DC.source" content="sm_car_sweep_optim_strfrc_test.m">
 <style type="text/css">
 html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
@@ -118,9 +118,9 @@ sm_car_config_variants(mdl);
 <img vspace="5" hspace="5" src="sm_car_sweep_optim_strfrc_test_01.png" alt=""> <h2 id="2">Suspension Model</h2>
 <p>This is the structure of the suspension. The entire suspension is parameterized based on hardpoints. Those hardpoints are defined based on [x y z] locations relative to a common reference point. In the default set of data provided, that reference point is on the ground at the point midway between where the left and right tires touch the ground.</p>
 <p>
-<a href="matlab:open_system('testrig_quarter_car');open_system('testrig_quarter_car/Linkage/MacPherson','force');">Open Subsystem</a>
+<a href="matlab:open_system('testrig_quarter_car');open_system('testrig_quarter_car/Linkage/Maca%20Aupr','force');">Open Subsystem</a>
 </p>
-<pre class="codeinput">open_system(<span class="string">'sm_car/Vehicle/Vehicle/Chassis/SuspA1/Linkage/Linkage L/MacPherson'</span>,<span class="string">'force'</span>);
+<pre class="codeinput">open_system(<span class="string">'sm_car/Vehicle/Vehicle/Chassis/SuspA1/Linkage/Linkage L/Maca Aupr'</span>,<span class="string">'force'</span>);
 </pre>
 <img vspace="5" hspace="5" src="sm_car_sweep_optim_strfrc_test_02.png" alt=""> <h2 id="3">Define Sets of Values for Parameter Sweep</h2>
 <p>The portion of the design space that will be tested is defined by selecting hardpoint coordinates and a set of values for that coordinate. In this example, we vary the z-coordinate for both ends of the track rod in the steering system. MATLAB will test each combination of values for the two points and plot the result. Any number of coordinates can be used for the sweep, we limited it to two in the example so that we could plot the results as a surface.</p>
@@ -161,22 +161,22 @@ sim(mdl)
 EndInitTransient = 0.5; <span class="comment">% End of initial transient (sec)</span>
 CarMetricsSet = sm_car_sweep_plot_runs_strfrc(simInput,simOut,<span class="string">'fRack'</span>,EndInitTransient);
 </pre>
-<pre class="codeoutput">[02-Nov-2026 05:56:51] Running simulations...
-[02-Nov-2026 05:57:27] Completed 1 of 15 simulation runs
-[02-Nov-2026 05:57:52] Completed 2 of 15 simulation runs
-[02-Nov-2026 05:58:18] Completed 3 of 15 simulation runs
-[02-Nov-2026 05:58:43] Completed 4 of 15 simulation runs
-[02-Nov-2026 05:59:05] Completed 5 of 15 simulation runs
-[02-Nov-2026 05:59:31] Completed 6 of 15 simulation runs
-[02-Nov-2026 05:59:56] Completed 7 of 15 simulation runs
-[02-Nov-2026 06:00:20] Completed 8 of 15 simulation runs
-[02-Nov-2026 06:00:43] Completed 9 of 15 simulation runs
-[02-Nov-2026 06:01:09] Completed 10 of 15 simulation runs
-[02-Nov-2026 06:01:32] Completed 11 of 15 simulation runs
-[02-Nov-2026 06:01:54] Completed 12 of 15 simulation runs
-[02-Nov-2026 06:02:21] Completed 13 of 15 simulation runs
-[02-Nov-2026 06:02:46] Completed 14 of 15 simulation runs
-[02-Nov-2026 06:03:09] Completed 15 of 15 simulation runs
+<pre class="codeoutput">[30-Nov-2026 12:09:29] Running simulations...
+[30-Nov-2026 12:10:24] Completed 1 of 15 simulation runs
+[30-Nov-2026 12:10:54] Completed 2 of 15 simulation runs
+[30-Nov-2026 12:12:10] Completed 3 of 15 simulation runs
+[30-Nov-2026 12:12:59] Completed 4 of 15 simulation runs
+[30-Nov-2026 12:14:05] Completed 5 of 15 simulation runs
+[30-Nov-2026 12:15:39] Completed 6 of 15 simulation runs
+[30-Nov-2026 12:16:33] Completed 7 of 15 simulation runs
+[30-Nov-2026 12:17:44] Completed 8 of 15 simulation runs
+[30-Nov-2026 12:18:15] Completed 9 of 15 simulation runs
+[30-Nov-2026 12:18:49] Completed 10 of 15 simulation runs
+[30-Nov-2026 12:19:21] Completed 11 of 15 simulation runs
+[30-Nov-2026 12:19:51] Completed 12 of 15 simulation runs
+[30-Nov-2026 12:20:30] Completed 13 of 15 simulation runs
+[30-Nov-2026 12:21:16] Completed 14 of 15 simulation runs
+[30-Nov-2026 12:21:47] Completed 15 of 15 simulation runs
 </pre>
 <img vspace="5" hspace="5" src="sm_car_sweep_optim_strfrc_test_03.png" alt=""> <img vspace="5" hspace="5" src="sm_car_sweep_optim_strfrc_test_04.png" alt=""> <h2 id="5">Display and Plot Performance Metrics Obtained from Sweep</h2>
 <p>The parameter values tested and performance metric are shown in a table. For tests with two performance metrics, a surface plot is shown. The surface plot shows how the performance metric varies as the parameter values are modified.</p>
@@ -271,7 +271,7 @@ Iter     Func-count       f(x)      MeshSize     Method
    14          35        2653.84        0.0025     Successful Poll
    15          36        2653.84      0.000625     Refine Mesh
 patternsearch stopped because the mesh size was less than options.MeshTolerance.
-Elapsed time for optimization = 909.7295
+Elapsed time for optimization = 1873.4483
  
 Metrics with Optimized Set of Parameter Values
 
@@ -359,9 +359,9 @@ sm_car_config_variants(mdl);
 % set of data provided, that reference point is on the ground at the
 % point midway between where the left and right tires touch the ground.
 %
-% <matlab:open_system('testrig_quarter_car');open_system('testrig_quarter_car/Linkage/MacPherson','force'); Open Subsystem>
+% <matlab:open_system('testrig_quarter_car');open_system('testrig_quarter_car/Linkage/Maca%20Aupr','force'); Open Subsystem>
 
-open_system('sm_car/Vehicle/Vehicle/Chassis/SuspA1/Linkage/Linkage L/MacPherson','force');
+open_system('sm_car/Vehicle/Vehicle/Chassis/SuspA1/Linkage/Linkage L/Maca Aupr','force');
 
 %% Define Sets of Values for Parameter Sweep
 %

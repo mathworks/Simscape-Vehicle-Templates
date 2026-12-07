@@ -19,26 +19,26 @@ function [prefix_str,arm_str] = sm_car_vehcfg_bushing_fields(susp_name)
 
 
 switch (susp_name)
-    case 'DoubleWishbone_Sedan_Hamba_f',             prefix_str = {'BushArm_AxRad_Sef_DW'};  arm_str = {'UA','LA'};
-    case 'DoubleWishbone_Sedan_HambaLG_f',           prefix_str = {'BushArm_AxRad_Sef_DW'};  arm_str = {'UA','LA'};
-    case 'DoubleWishboneA_Sedan_HambaLG_f',          prefix_str = {'BushArm_AxRad_Sef_DW'};  arm_str = {'UA','LA'};
-    case 'DoubleWishbone_Bus_Makhulu_f',             prefix_str = {'BushArm_AxRad_Sef_DW'};  arm_str = {'UA','LA'};
-    case 'SplitLowerArmShockFront_Sedan_Hamba_f',    prefix_str = {'BushArm_AxRad_Sef_DW','BushLink_AxRad_Sef_S2LAF','BushLink_AxRad_Sef_S2LAF'};  arm_str = {'UA','LAF','LAR'};
-    case 'SplitLowerArmShockFront_Sedan_HambaLG_f',  prefix_str = {'BushArm_AxRad_Sef_DW','BushLink_AxRad_SLGf_S2LAF','BushLink_AxRad_SLGf_S2LAF'};  arm_str = {'UA','LAF','LAR'};
-    case 'SplitLowerArmShockRear_Sedan_HambaLG_f',   prefix_str = {'BushArm_AxRad_Sef_DW','BushLink_AxRad_SLGf_S2LAR','BushLink_AxRad_SLGf_S2LAR'};  arm_str = {'UA','LAF','LAR'};
-    case 'FiveLinkShockRear_Sedan_Hamba_f',          prefix_str = {'BushLink_AxRad_Sef_5LS2R'};  arm_str = {'UAF','UAR','LAF','LAR'};
-    case 'FiveLinkShockFront_Sedan_HambaLG_f',       prefix_str = {'BushLink_AxRad_SLGf_5LS2F'}; arm_str = {'UAF','UAR','LAF','LAR'};
-    case 'FiveLinkShockRear_Sedan_HambaLG_f',        prefix_str = {'BushLink_AxRad_SLGf_5LS2R'}; arm_str = {'UAF','UAR','LAF','LAR'};
+    case 'DwSarmAarm_Sedan_Hamba_f',             prefix_str = {'BushArm_AxRad_Sef_DW'};  arm_str = {'UA','LA'};
+    case 'DwSarmAarm_Sedan_HambaLG_f',           prefix_str = {'BushArm_AxRad_Sef_DW'};  arm_str = {'UA','LA'};
+    case 'DwSarmAarmNSC_Sedan_HambaLG_f',          prefix_str = {'BushArm_AxRad_Sef_DW'};  arm_str = {'UA','LA'};
+    case 'DwSarmAarm_Bus_Makhulu_f',             prefix_str = {'BushArm_AxRad_Sef_DW'};  arm_str = {'UA','LA'};
+    case 'L3aSlinkfAlinkr_Sedan_Hamba_f',    prefix_str = {'BushArm_AxRad_Sef_DW','BushLink_AxRad_Sef_S2LAF','BushLink_AxRad_Sef_S2LAF'};  arm_str = {'UA','LAF','LAR'};
+    case 'L3aSlinkfAlinkr_Sedan_HambaLG_f',  prefix_str = {'BushArm_AxRad_Sef_DW','BushLink_AxRad_SLGf_S2LAF','BushLink_AxRad_SLGf_S2LAF'};  arm_str = {'UA','LAF','LAR'};
+    case 'L3aSlinkrAlinkr_Sedan_HambaLG_f',   prefix_str = {'BushArm_AxRad_Sef_DW','BushLink_AxRad_SLGf_S2LAR','BushLink_AxRad_SLGf_S2LAR'};  arm_str = {'UA','LAF','LAR'};
+    case 'L5SlinkrAlinkr_Sedan_Hamba_f',          prefix_str = {'BushLink_AxRad_Sef_5LS2R'};  arm_str = {'UAF','UAR','LAF','LAR'};
+    case 'L5SlinkfAlinkr_Sedan_HambaLG_f',           prefix_str = {'BushLink_AxRad_SLGf_5LS2F'}; arm_str = {'UAF','UAR','LAF','LAR'};
+    case 'L5SlinkrAlinkr_Sedan_HambaLG_f',        prefix_str = {'BushLink_AxRad_SLGf_5LS2R'}; arm_str = {'UAF','UAR','LAF','LAR'};
 
-    case 'DoubleWishboneA_Sedan_Hamba_r',            prefix_str = {'BushArm_AxRad_Sef_DW'};  arm_str = {'UA','LA'};
-    case 'DoubleWishboneA_Sedan_HambaLG_r',          prefix_str = {'BushArm_AxRad_Sef_DW'};  arm_str = {'UA','LA'};
-    case 'DoubleWishboneA_Bus_Makhulu_r',            prefix_str = {'BushArm_AxRad_Sef_DW'};  arm_str = {'UA','LA'};
-    case 'SplitLowerArmShockFront_Sedan_Hamba_r',    prefix_str = {'BushArm_AxRad_Sef_DW','BushLink_AxRad_Ser_S2LAF','BushLink_AxRad_Ser_S2LAF'};   arm_str = {'UA','LAF','LAR'};
-    case 'SplitLowerArmShockFront_Sedan_HambaLG_r',  prefix_str = {'BushArm_AxRad_Sef_DW','BushLink_AxRad_SLGr_S2LAF','BushLink_AxRad_SLGr_S2LAF'};  arm_str = {'UA','LAF','LAR'};
-    case 'SplitLowerArmShockRear_Sedan_HambaLG_r',   prefix_str = {'BushArm_AxRad_Sef_DW','BushLink_AxRad_SLGr_S2LAR','BushLink_AxRad_SLGr_S2LAR'};  arm_str = {'UA','LAF','LAR'};
-    case 'FiveLinkShockRear_Sedan_Hamba_r',          prefix_str = {'BushLink_AxRad_Ser_5LS2R'};   arm_str = {'UAF','UAR','LAF','LAR'};
-    case 'FiveLinkShockFront_Sedan_HambaLG_r',       prefix_str = {'BushLink_AxRad_SLGr_5LS2F'};  arm_str = {'UAF','UAR','LAF','LAR'};
-    case 'FiveLinkShockRear_Sedan_HambaLG_r',        prefix_str = {'BushLink_AxRad_SLGr_5LS2R'};  arm_str = {'UAF','UAR','LAF','LAR'};
+    case 'DwSarmAarmNSC_Sedan_Hamba_r',            prefix_str = {'BushArm_AxRad_Sef_DW'};  arm_str = {'UA','LA'};
+    case 'DwSarmAarmNSC_Sedan_HambaLG_r',          prefix_str = {'BushArm_AxRad_Sef_DW'};  arm_str = {'UA','LA'};
+    case 'DwSarmAarmNSC_Bus_Makhulu_r',            prefix_str = {'BushArm_AxRad_Sef_DW'};  arm_str = {'UA','LA'};
+    case 'L3aSlinkfAlinkr_Sedan_Hamba_r',    prefix_str = {'BushArm_AxRad_Sef_DW','BushLink_AxRad_Ser_S2LAF','BushLink_AxRad_Ser_S2LAF'};   arm_str = {'UA','LAF','LAR'};
+    case 'L3aSlinkfAlinkr_Sedan_HambaLG_r',  prefix_str = {'BushArm_AxRad_Sef_DW','BushLink_AxRad_SLGr_S2LAF','BushLink_AxRad_SLGr_S2LAF'};  arm_str = {'UA','LAF','LAR'};
+    case 'L3aSlinkrAlinkr_Sedan_HambaLG_r',   prefix_str = {'BushArm_AxRad_Sef_DW','BushLink_AxRad_SLGr_S2LAR','BushLink_AxRad_SLGr_S2LAR'};  arm_str = {'UA','LAF','LAR'};
+    case 'L5SlinkrAlinkr_Sedan_Hamba_r',          prefix_str = {'BushLink_AxRad_Ser_5LS2R'};   arm_str = {'UAF','UAR','LAF','LAR'};
+    case 'L5SlinkfAlinkr_Sedan_HambaLG_r',           prefix_str = {'BushLink_AxRad_SLGr_5LS2F'};  arm_str = {'UAF','UAR','LAF','LAR'};
+    case 'L5SlinkrAlinkr_Sedan_HambaLG_r',        prefix_str = {'BushLink_AxRad_SLGr_5LS2R'};  arm_str = {'UAF','UAR','LAF','LAR'};
 
     case 'Droplink_Sedan_Hamba_f',                   prefix_str = {'BushARB_Ax3_Sef_DW'};    arm_str = {'ARB'};
     case 'Droplink_Sedan_Hamba_r',                   prefix_str = {'BushARB_Ax3_Ser_DW'};    arm_str = {'ARB'};

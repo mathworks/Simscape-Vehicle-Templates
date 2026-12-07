@@ -1,6 +1,6 @@
 function sm_car_assemble_presets_vehicle_axle2
 % Script to generate Vehicle data structures for various configurations
-% Copyright 2019-2026 The MathWorks, Inc.
+% Copyright 2019-2024 The MathWorks, Inc.
 
 %% Change to directory for vehicle data
 cd(fileparts(which(mfilename)));
@@ -28,9 +28,9 @@ DriverHumanF_Set  =  {'Sedan_HambaLG'};
 Springs_Set  =  {'SHLlinA1_SHLlinA2'};
 Dampers_Set  =  {'SHLlinA1_SHLlinA2'};
 %SuspA2_Set_cfg = {'dwa_SHL'};
-SuspR_Set = {'DoubleWishboneA_Sedan_HambaLG_r'};
+SuspR_Set = {'DwSarmAarmNSC_Sedan_HambaLG_r'};
 SuspF_Set_cfg = {'dwb_SHL','dwa_SHL','S2LAF_SHL','S2LAR_SHL','5S2LAF_SHL','5S2LAR_SHL','5CS2LAF_SHL','15DOF_SHL'};
-SuspF_Set = {'DoubleWishbone_Sedan_HambaLG_f','DoubleWishboneA_Sedan_HambaLG_f','SplitLowerArmShockFront_Sedan_HambaLG_f','SplitLowerArmShockRear_Sedan_HambaLG_f','FiveLinkShockFront_Sedan_HambaLG_f','FiveLinkShockRear_Sedan_HambaLG_f','5CS2LAF_SHL_f','Simple15DOF_Sedan_HambaLG_f'};
+SuspF_Set = {'DwSarmAarm_Sedan_HambaLG_f','DwSarmAarmNSC_Sedan_HambaLG_f','L3aSlinkfAlinkr_Sedan_HambaLG_f','L3aSlinkrAlinkr_Sedan_HambaLG_f','L5SlinkfAlinkr_Sedan_HambaLG_f','L5SlinkrAlinkr_Sedan_HambaLG_f','L5SlinkfAlinkfCN_Sedan_HambaLG_f','Simple15DOF_Sedan_HambaLG_f'};
 Tire_Set  = {'MFEval_Generic_235_50R24','MFSwift_Generic_235_50R24'};
 Tire_Dyn_Set = {'steady','lintra'};
 %TireBody_Set = {'Parameterized'};
@@ -100,7 +100,7 @@ for TDi = 1:length(Tire_Dyn_Set)
         
         % For Constraint variant, only overwrite class.Value
         if(strcmpi(SuspF_Set_cfg{SFi},'5CS2LAF_f'))
-            Vehicle.Chassis.SuspA1.Linkage.class.Value = 'FiveLinkConstraintShockFront';
+            Vehicle.Chassis.SuspA1.Linkage.class.Value = 'L5SlinkfAlinkfCN';
         end
         if(contains(SuspF_Set_cfg{SFi},'15DOF'))
             Vehicle = sm_car_vehcfg_setSpring(Vehicle,'Axle2_None','NoSpringA1_NoSpringA2_None');
@@ -401,12 +401,12 @@ Vehicle.Chassis.Body.BodyGeometry = VDatabase.BodyGeometry.CAD_Sedan_Hamba;
 Vehicle.Chassis.Body.BodyLoad = VDatabase.BodyLoad.None;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Sedan_Hamba_0111;
 
-Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DoubleWishbone_Sedan_Hamba_f;
+Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DwSarmAarm_Sedan_Hamba_f;
 Vehicle.Chassis.SuspA1.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Sedan_Hamba_LA_f;
 Vehicle.Chassis.SuspA1.Steer = VDatabase.Steer.RackWheel_Sedan_Hamba_f;
 Vehicle.Chassis.SuspA1.Steer.DriverHuman = VDatabase.DriverHuman.Sedan_Hamba;
 
-Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DoubleWishboneA_Sedan_Hamba_r;
+Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Sedan_Hamba_r;
 Vehicle.Chassis.SuspA2.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Sedan_Hamba_LA_r;
 
 Vehicle.Chassis.Spring.Axle1 = VDatabase.Spring.Sedan_Hamba_Linear_A1;
@@ -442,12 +442,12 @@ Vehicle.Chassis.Body.BodyGeometry = VDatabase.BodyGeometry.CAD_Sedan_Hamba;
 Vehicle.Chassis.Body.BodyLoad = VDatabase.BodyLoad.None;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Sedan_Hamba_0111;
 
-Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DoubleWishbone_Sedan_Hamba_f;
+Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DwSarmAarm_Sedan_Hamba_f;
 Vehicle.Chassis.SuspA1.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Sedan_Hamba_LA_f;
 Vehicle.Chassis.SuspA1.Steer = VDatabase.Steer.RackWheel_Sedan_Hamba_f;
 Vehicle.Chassis.SuspA1.Steer.DriverHuman = VDatabase.DriverHuman.Sedan_Hamba;
 
-Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DoubleWishboneA_Sedan_Hamba_r;
+Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Sedan_Hamba_r;
 Vehicle.Chassis.SuspA2.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Sedan_Hamba_LA_r;
 
 Vehicle.Chassis.Spring.Axle1 = VDatabase.Spring.Sedan_Hamba_Linear_A1;
@@ -483,12 +483,12 @@ Vehicle.Chassis.Body.BodyGeometry = VDatabase.BodyGeometry.CAD_Sedan_Hamba;
 Vehicle.Chassis.Body.BodyLoad = VDatabase.BodyLoad.None;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Sedan_Hamba_0111;
 
-Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DoubleWishbone_Sedan_Hamba_f;
+Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DwSarmAarm_Sedan_Hamba_f;
 Vehicle.Chassis.SuspA1.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Sedan_Hamba_LA_f;
 Vehicle.Chassis.SuspA1.Steer = VDatabase.Steer.RackWheel_Sedan_Hamba_f;
 Vehicle.Chassis.SuspA1.Steer.DriverHuman = VDatabase.DriverHuman.Sedan_Hamba;
 
-Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DoubleWishboneA_Sedan_Hamba_r;
+Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Sedan_Hamba_r;
 Vehicle.Chassis.SuspA2.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Sedan_Hamba_LA_r;
 
 Vehicle.Chassis.Spring.Axle1 = VDatabase.Spring.Sedan_Hamba_Linear_A1;
@@ -528,12 +528,12 @@ Vehicle.Chassis.Body.BodyGeometry = VDatabase.BodyGeometry.CAD_Sedan_Hamba;
 Vehicle.Chassis.Body.BodyLoad = VDatabase.BodyLoad.None;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Sedan_Hamba_0111;
 
-Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DoubleWishbone_Sedan_Hamba_f;
+Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DwSarmAarm_Sedan_Hamba_f;
 Vehicle.Chassis.SuspA1.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Sedan_Hamba_LA_f;
 Vehicle.Chassis.SuspA1.Steer = VDatabase.Steer.RackWheel_Sedan_Hamba_f;
 Vehicle.Chassis.SuspA1.Steer.DriverHuman = VDatabase.DriverHuman.Sedan_Hamba;
 
-Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DoubleWishboneA_Sedan_Hamba_r;
+Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Sedan_Hamba_r;
 Vehicle.Chassis.SuspA2.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Sedan_Hamba_LA_r;
 
 Vehicle.Chassis.Spring.Axle1 = VDatabase.Spring.Sedan_Hamba_Linear_A1;
@@ -574,12 +574,12 @@ Vehicle.Chassis.Body.BodyLoad = VDatabase.BodyLoad.None;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Bus_Makhulu_1111;
 Vehicle.Chassis.Aero = VDatabase.Aero.Bus_Makhulu;
 
-Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DoubleWishbone_Bus_Makhulu_f;
+Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DwSarmAarm_Bus_Makhulu_f;
 Vehicle.Chassis.SuspA1.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Bus_Makhulu_LA_f;
 Vehicle.Chassis.SuspA1.Steer = VDatabase.Steer.RackWheel_Bus_Makhulu_f;
 Vehicle.Chassis.SuspA1.Steer.DriverHuman = VDatabase.DriverHuman.Bus_Makhulu;
 
-Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DoubleWishboneA_Bus_Makhulu_r;
+Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Bus_Makhulu_r;
 Vehicle.Chassis.SuspA2.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Bus_Makhulu_LA_r;
 
 Vehicle.Chassis.Spring.Axle1 = VDatabase.Spring.Bus_Makhulu_Linear_A1;
@@ -619,12 +619,12 @@ Vehicle.Chassis.Body.BodyLoad = VDatabase.BodyLoad.None;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Bus_Makhulu_1111;
 Vehicle.Chassis.Aero = VDatabase.Aero.Bus_Makhulu;
 
-Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DoubleWishbone_Bus_Makhulu_f;
+Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DwSarmAarm_Bus_Makhulu_f;
 Vehicle.Chassis.SuspA1.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Bus_Makhulu_LA_f;
 Vehicle.Chassis.SuspA1.Steer = VDatabase.Steer.RackWheel_Bus_Makhulu_f;
 Vehicle.Chassis.SuspA1.Steer.DriverHuman = VDatabase.DriverHuman.Bus_Makhulu;
 
-Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DoubleWishboneA_Bus_Makhulu_r;
+Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Bus_Makhulu_r;
 Vehicle.Chassis.SuspA2.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Bus_Makhulu_LA_r;
 
 Vehicle.Chassis.Spring.Axle1 = VDatabase.Spring.Bus_Makhulu_Linear_A1;
@@ -661,12 +661,12 @@ Vehicle.Chassis.Body.BodyLoad = VDatabase.BodyLoad.None;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Bus_Makhulu_1111;
 Vehicle.Chassis.Aero = VDatabase.Aero.Bus_Makhulu;
 
-Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DoubleWishbone_Bus_Makhulu_f;
+Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DwSarmAarm_Bus_Makhulu_f;
 Vehicle.Chassis.SuspA1.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Bus_Makhulu_LA_f;
 Vehicle.Chassis.SuspA1.Steer = VDatabase.Steer.RackWheel_Bus_Makhulu_f;
 Vehicle.Chassis.SuspA1.Steer.DriverHuman = VDatabase.DriverHuman.Bus_Makhulu;
 
-Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DoubleWishboneA_Bus_Makhulu_r;
+Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Bus_Makhulu_r;
 Vehicle.Chassis.SuspA2.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Bus_Makhulu_LA_r;
 
 Vehicle.Chassis.Spring.Axle1 = VDatabase.Spring.Bus_Makhulu_Linear_A1;
@@ -710,12 +710,12 @@ Vehicle.Chassis.Body.BodyLoad = VDatabase.BodyLoad.None;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Bus_Makhulu_1111;
 Vehicle.Chassis.Aero = VDatabase.Aero.Bus_Makhulu;
 
-Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DoubleWishbone_Bus_Makhulu_f;
+Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DwSarmAarm_Bus_Makhulu_f;
 Vehicle.Chassis.SuspA1.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Bus_Makhulu_LA_f;
 Vehicle.Chassis.SuspA1.Steer = VDatabase.Steer.RackWheel_Bus_Makhulu_f;
 Vehicle.Chassis.SuspA1.Steer.DriverHuman = VDatabase.DriverHuman.Bus_Makhulu;
 
-Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DoubleWishboneA_Bus_Makhulu_r;
+Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Bus_Makhulu_r;
 Vehicle.Chassis.SuspA2.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Bus_Makhulu_LA_r;
 
 Vehicle.Chassis.Spring.Axle1 = VDatabase.Spring.Bus_Makhulu_Linear_A1;
@@ -757,12 +757,12 @@ Vehicle.Chassis.Body.BodyGeometry = VDatabase.BodyGeometry.Sedan_HambaLG;
 Vehicle.Chassis.Body.BodyLoad = VDatabase.BodyLoad.None;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Sedan_Hamba_0111;
 
-Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DoubleWishbone_Sedan_Hamba_f;
+Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DwSarmAarm_Sedan_Hamba_f;
 Vehicle.Chassis.SuspA1.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Sedan_Hamba_LA_f;
 Vehicle.Chassis.SuspA1.Steer = VDatabase.Steer.RackWheel_Sedan_Hamba_f;
 Vehicle.Chassis.SuspA1.Steer.DriverHuman = VDatabase.DriverHuman.Sedan_Hamba;
 
-Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DoubleWishboneA_Sedan_Hamba_r;
+Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Sedan_Hamba_r;
 Vehicle.Chassis.SuspA2.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Sedan_Hamba_LA_r;
 
 Vehicle.Chassis.Spring.Axle1 = VDatabase.Spring.Sedan_Hamba_Linear_A1;
@@ -798,12 +798,12 @@ Vehicle.Chassis.Body.BodyGeometry = VDatabase.BodyGeometry.CAD_Sedan_Hamba;
 Vehicle.Chassis.Body.BodyLoad = VDatabase.BodyLoad.None;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Sedan_Hamba_0111;
 
-Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DoubleWishbone_Sedan_Hamba_f;
+Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DwSarmAarm_Sedan_Hamba_f;
 Vehicle.Chassis.SuspA1.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Sedan_Hamba_LA_f;
 Vehicle.Chassis.SuspA1.Steer = VDatabase.Steer.RackWheel_Sedan_Hamba_f;
 Vehicle.Chassis.SuspA1.Steer.DriverHuman = VDatabase.DriverHuman.Sedan_Hamba;
 
-Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DoubleWishboneA_Sedan_Hamba_r;
+Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Sedan_Hamba_r;
 Vehicle.Chassis.SuspA2.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Sedan_Hamba_LA_r;
 
 Vehicle.Chassis.Spring.Axle1 = VDatabase.Spring.Sedan_Hamba_Linear_A1;
@@ -840,12 +840,12 @@ Vehicle.Chassis.Body.BodyLoad = VDatabase.BodyLoad.None;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.None;
 Vehicle.Chassis.Aero = VDatabase.Aero.Bus_Makhulu;
 
-Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DoubleWishbone_Bus_Makhulu_f;
+Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DwSarmAarm_Bus_Makhulu_f;
 Vehicle.Chassis.SuspA1.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Bus_Makhulu_LA_f;
 Vehicle.Chassis.SuspA1.Steer = VDatabase.Steer.RackWheel_Bus_Makhulu_f;
 Vehicle.Chassis.SuspA1.Steer.DriverHuman = VDatabase.DriverHuman.Bus_Makhulu;
 
-Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DoubleWishboneA_Bus_Makhulu_r;
+Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Bus_Makhulu_r;
 Vehicle.Chassis.SuspA2.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Bus_Makhulu_LA_r;
 
 Vehicle.Chassis.Spring.Axle1 = VDatabase.Spring.Bus_Makhulu_Linear_A1;
@@ -1004,12 +1004,12 @@ Vehicle.Chassis.Body.BodyLoad = VDatabase.BodyLoad.None;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Bus_Makhulu_1111;
 Vehicle.Chassis.Aero = VDatabase.Aero.Bus_Makhulu;
 
-Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DoubleWishbone_Bus_Makhulu_f;
+Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DwSarmAarm_Bus_Makhulu_f;
 Vehicle.Chassis.SuspA1.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Bus_Makhulu_LA_f;
 Vehicle.Chassis.SuspA1.Steer = VDatabase.Steer.RackWheel_Bus_Makhulu_f;
 Vehicle.Chassis.SuspA1.Steer.DriverHuman = VDatabase.DriverHuman.Bus_Makhulu;
 
-Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DoubleWishboneA_Bus_Makhulu_r;
+Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Bus_Makhulu_r;
 Vehicle.Chassis.SuspA2.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Bus_Makhulu_LA_r;
 
 Vehicle.Chassis.Spring.Axle1 = VDatabase.Spring.Bus_Makhulu_Linear_A1;
@@ -1537,13 +1537,13 @@ vehcfg_set = {
     'Brakes',       'Axle2_PedalAbstract_DiscDisc_FSAE_Achilles',   '';...
     'Springs',      'Axle2_Independent',                            'AClinA1_AClinA2';...
     'Dampers',      'Axle2_Independent',                            'AClinA1_AClinA2';...
-    'Susp',         'DoubleWishbonePullrod_FSAE_Achilles_f',         'SuspA1';
-    'Susp',         'DoubleWishbonePullrodNoSteer_FSAE_Achilles_r',  'SuspA2';
+    'Susp',         'DwSarmAbcrRarmu_FSAE_Achilles_f',              'SuspA1';
+    'Susp',         'DwSarmAbcrRarmuNS_FSAE_Achilles_r',            'SuspA2';
     'Steer',        'WheelDrivenRack1UJoint_Achilles',              'SuspA1';...
     'Steer',        'None_default',                                 'SuspA2';...
     'DriverHuman',  'None',                                         'SuspA1';...
-    'AntiRollBar',  'DroplinkRod_FSAE_Achilles_BC_f',                  'SuspA1';...
-    'AntiRollBar',  'DroplinkRod_FSAE_Achilles_BC_r',                  'SuspA2';...
+    'AntiRollBar',  'DroplinkRod_FSAE_Achilles_BC_f',               'SuspA1';...
+    'AntiRollBar',  'DroplinkRod_FSAE_Achilles_BC_r',               'SuspA2';...
     'Tire',         'MFEval_Generic_190_50R10',                     'TireA1';
     'Tire',         'MFEval_Generic_190_50R10',                     'TireA2';
     'TireDyn',      'steady',                                       'TireA1';
@@ -1572,8 +1572,8 @@ vehcfg_set = {
     'Brakes',       'Axle2_PedalAbstract_DiscDisc_FSAE_Achilles',   '';...
     'Springs',      'Axle2_Independent',                            'AClinA1_AClinA2';...
     'Dampers',      'Axle2_Independent',                            'AClinA1_AClinA2';...
-    'Susp',         'DoubleWishbonePullrod_FSAE_Achilles_f',         'SuspA1';
-    'Susp',         'DoubleWishbonePullrodNoSteer_FSAE_Achilles_r',  'SuspA2';
+    'Susp',         'DwSarmAbcrRarmu_FSAE_Achilles_f',              'SuspA1';
+    'Susp',         'DwSarmAbcrRarmuNS_FSAE_Achilles_r',            'SuspA2';
     'Steer',        'WheelDrivenRack1UJoint_Achilles',              'SuspA1';...
     'Steer',        'None_default',                                 'SuspA2';...
     'DriverHuman',  'None',                                         'SuspA1';...
@@ -1599,7 +1599,7 @@ veh_ind = veh_ind+1;
 Vehicle = Vehicle_139;
 vehcfg = Vehicle.config;
 
-Vehicle = sm_car_vehcfg_setSusp(Vehicle,'DoubleWishbone_Sedan_Hamba_f','SuspA2');
+Vehicle = sm_car_vehcfg_setSusp(Vehicle,'DwSarmAarm_Sedan_Hamba_f','SuspA2');
 Vehicle = sm_car_vehcfg_setSteer(Vehicle,'Rack_Sedan_Hamba_r','SuspA2');
 
 % Since front suspension (with steering) has been placed on rear
@@ -1622,7 +1622,7 @@ veh_ind = veh_ind+1;
 Vehicle = Vehicle_140;
 vehcfg = Vehicle.config;
 
-Vehicle = sm_car_vehcfg_setSusp(Vehicle,'DoubleWishbone_Sedan_Hamba_f','SuspA2');
+Vehicle = sm_car_vehcfg_setSusp(Vehicle,'DwSarmAarm_Sedan_Hamba_f','SuspA2');
 Vehicle = sm_car_vehcfg_setSteer(Vehicle,'Rack_Sedan_Hamba_r','SuspA2');
 
 % Since front suspension (with steering) has been placed on rear
@@ -1938,8 +1938,8 @@ veh_ind = veh_ind+1;
 
 Vehicle = Vehicle_183;
 vehcfg = Vehicle.config;
-Vehicle = sm_car_vehcfg_setSusp(Vehicle,'DWDecoupled_Achilles_f','SuspA1');
-Vehicle = sm_car_vehcfg_setSusp(Vehicle,'DWDecoupledNoSteer_Achilles_r','SuspA2');
+Vehicle = sm_car_vehcfg_setSusp(Vehicle,'DwSdecRupr_Achilles_f','SuspA1');
+Vehicle = sm_car_vehcfg_setSusp(Vehicle,'DwSdecRuprNS_Achilles_r','SuspA2');
 Vehicle = sm_car_vehcfg_setSpring(Vehicle,'Axle2_Decoupled','ACdecLinA1_ACdecLinA2');
 Vehicle = sm_car_vehcfg_setDamper(Vehicle,'Axle2_Decoupled','ACdecLinA1_ACdecLinA2');
 Vehicle = sm_car_vehcfg_setAntiRollBar(Vehicle,'None','SuspA1');
@@ -1993,7 +1993,7 @@ veh_ind = veh_ind+1;
 
 Vehicle = Vehicle_204;
 vehcfg = Vehicle.config;
-Vehicle = sm_car_vehcfg_setSusp(Vehicle,'L5Decoupled_Achilles_f','SuspA1');
+Vehicle = sm_car_vehcfg_setSusp(Vehicle,'L5SdecRupr_Achilles_f','SuspA1');
 
 % Assemble configuration description in string
 Vehicle.config = strrep(vehcfg,'dwdec','5ldec');
@@ -2009,7 +2009,7 @@ veh_ind = veh_ind+1;
 
 Vehicle = Vehicle_205;
 vehcfg = Vehicle.config;
-Vehicle = sm_car_vehcfg_setSusp(Vehicle,'L5Decoupled_Achilles_f','SuspA1');
+Vehicle = sm_car_vehcfg_setSusp(Vehicle,'L5SdecRupr_Achilles_f','SuspA1');
 
 % Assemble configuration description in string
 Vehicle.config = strrep(vehcfg,'dwdec','5ldec');
@@ -2025,7 +2025,7 @@ veh_ind = veh_ind+1;
 
 Vehicle = Vehicle_206;
 vehcfg = Vehicle.config;
-Vehicle = sm_car_vehcfg_setSusp(Vehicle,'L5Decoupled_Achilles_f','SuspA1');
+Vehicle = sm_car_vehcfg_setSusp(Vehicle,'L5SdecRupr_Achilles_f','SuspA1');
 
 % Assemble configuration description in string
 Vehicle.config = strrep(vehcfg,'dwdec','5ldec');
@@ -2102,8 +2102,8 @@ veh_ind = veh_ind+1;
 Vehicle = Vehicle_198;  
 vehcfg = Vehicle.config;
 
-Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DoubleWishbone_FSAE_Achilles_f;
-Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DoubleWishboneA_FSAE_Achilles_r;
+Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DwSarmAarm_FSAE_Achilles_f;
+Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DwSarmAarmNSC_FSAE_Achilles_r;
 Vehicle.Chassis.SuspA1.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_FSAE_Achilles_LA_f;
 Vehicle.Chassis.SuspA2.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_FSAE_Achilles_LA_r;
 Vehicle.Chassis.Spring.Axle1 = VDatabase.Spring.FSAE_Achilles_DW_Linear_A1;
@@ -2192,12 +2192,12 @@ Vehicle = sm_car_vehcfg_setDrv(Vehicle,'A2_S1S2_1D_1D_HA');
 Vehicle = sm_car_vehcfg_setPower(Vehicle,'Ideal_L1_R1_L2_R2_default');
 Vehicle = sm_car_vehcfg_setPowerCooling(Vehicle,'None');
 
-Vehicle = sm_car_vehcfg_setSusp(Vehicle,'SplitLowerArmShockFront_Sedan_Hamba_f','SuspA1');
+Vehicle = sm_car_vehcfg_setSusp(Vehicle,'L3aSlinkfAlinkr_Sedan_Hamba_f','SuspA1');
 Vehicle = sm_car_vehcfg_setSubframeConn(Vehicle,'A1','UA', 'BushArm_AxRad_Sef_DW_UA');
 Vehicle = sm_car_vehcfg_setSubframeConn(Vehicle,'A1','LAF','BushLink_AxRad_Sef_S2LAF_LAF');
 Vehicle = sm_car_vehcfg_setSubframeConn(Vehicle,'A1','LAR','BushLink_AxRad_Sef_S2LAF_LAR');
 
-Vehicle = sm_car_vehcfg_setSusp(Vehicle,'FiveLinkShockRear_Sedan_Hamba_r','SuspA2');
+Vehicle = sm_car_vehcfg_setSusp(Vehicle,'L5SlinkrAlinkr_Sedan_Hamba_r','SuspA2');
 Vehicle = sm_car_vehcfg_setSubframeConn(Vehicle,'A2','UAF','BushLink_AxRad_Ser_5LS2R_UAF');
 Vehicle = sm_car_vehcfg_setSubframeConn(Vehicle,'A2','LAF','BushLink_AxRad_Ser_5LS2R_LAF');
 Vehicle = sm_car_vehcfg_setSubframeConn(Vehicle,'A2','UAR','BushLink_AxRad_Ser_5LS2R_UAR');
@@ -2221,7 +2221,7 @@ veh_ind = veh_ind+1;
 Vehicle = Vehicle_216;  
 vehcfg = Vehicle.config;
 
-Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.MacPherson_Sedan_HambaLG_f;
+Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.MacaAupr_Sedan_HambaLG_f;
 Vehicle.Chassis.SuspA1.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Sedan_HambaLG_mc_f;
 Vehicle.Chassis.SuspA1.AntiRollBar.SubframeConnection = VDatabase.Subframe_Conn.BushARB_Ax3_SLGf_MacP; 
 Vehicle.Chassis.SuspA1.AntiRollBar.SubframeConnection.class.Value = 'Rigid_1Rev';
@@ -2242,7 +2242,7 @@ veh_ind = veh_ind+1;
 Vehicle = Vehicle_216;  
 vehcfg = Vehicle.config;
 
-Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.SplitLowerArmShockFrontAU_Sedan_HambaLG_f;
+Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.L3aSlinkfAupr_Sedan_HambaLG_f;
 Vehicle.Chassis.SuspA1.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_Sedan_HambaLG_Upr_f;
 
 % Assemble configuration description in string
@@ -2277,8 +2277,8 @@ veh_ind = veh_ind+1;
 Vehicle = Vehicle_183;  
 vehcfg = Vehicle.config;
 
-Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DoubleWishbonePushrod_FSAE_Achilles_f;
-Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DoubleWishbonePushrodNoSteer_FSAE_Achilles_r;
+Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DwSarmAbcrRarml_FSAE_Achilles_f;
+Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DwSarmAbcrRarmlNS_FSAE_Achilles_r;
 Vehicle.Chassis.SuspA1.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_FSAE_AchillesPush_BC_f;
 Vehicle.Chassis.SuspA2.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_FSAE_AchillesPush_BC_r;
 Vehicle.Chassis.Spring.Axle1 = VDatabase.Spring.FSAE_Achilles_Push_Linear_A1;
@@ -2299,8 +2299,8 @@ veh_ind = veh_ind+1;
 Vehicle = Vehicle_184;  
 vehcfg = Vehicle.config;
 
-Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DoubleWishbonePushrod_FSAE_Achilles_f;
-Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DoubleWishbonePushrodNoSteer_FSAE_Achilles_r;
+Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DwSarmAbcrRarml_FSAE_Achilles_f;
+Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DwSarmAbcrRarmlNS_FSAE_Achilles_r;
 Vehicle.Chassis.SuspA1.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_FSAE_AchillesPush_BC_f;
 Vehicle.Chassis.SuspA2.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_FSAE_AchillesPush_BC_r;
 Vehicle.Chassis.Spring.Axle1 = VDatabase.Spring.FSAE_Achilles_Push_Linear_A1;
@@ -2321,8 +2321,8 @@ veh_ind = veh_ind+1;
 Vehicle = Vehicle_198;  
 vehcfg = Vehicle.config;
 
-Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DoubleWishbonePushrod_FSAE_Achilles_f;
-Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DoubleWishbonePushrodNoSteer_FSAE_Achilles_r;
+Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DwSarmAbcrRarml_FSAE_Achilles_f;
+Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DwSarmAbcrRarmlNS_FSAE_Achilles_r;
 Vehicle.Chassis.SuspA1.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_FSAE_AchillesPush_BC_f;
 Vehicle.Chassis.SuspA2.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_FSAE_AchillesPush_BC_r;
 Vehicle.Chassis.Spring.Axle1 = VDatabase.Spring.FSAE_Achilles_Push_Linear_A1;
@@ -2343,8 +2343,8 @@ veh_ind = veh_ind+1;
 Vehicle = Vehicle_215;  
 vehcfg = Vehicle.config;
 
-Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DoubleWishbonePushrod_FSAE_Achilles_f;
-Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DoubleWishbonePushrodNoSteer_FSAE_Achilles_r;
+Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.DwSarmAbcrRarml_FSAE_Achilles_f;
+Vehicle.Chassis.SuspA2.Linkage = VDatabase.Linkage.DwSarmAbcrRarmlNS_FSAE_Achilles_r;
 Vehicle.Chassis.SuspA1.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_FSAE_AchillesPush_BC_f;
 Vehicle.Chassis.SuspA2.AntiRollBar = VDatabase.AntiRollBar.DroplinkRod_FSAE_AchillesPush_BC_r;
 Vehicle.Chassis.Spring.Axle1 = VDatabase.Spring.FSAE_Achilles_Push_Linear_A1;
@@ -2528,7 +2528,7 @@ disp([pad(veh_var_name,12) ': ' Vehicle.config]);
 veh_ind = veh_ind+1;
 Vehicle = Vehicle_228;
 
-Vehicle = sm_car_vehcfg_setSusp(Vehicle,'DoubleWishbone_SUV_Landy_f','SuspA1');
+Vehicle = sm_car_vehcfg_setSusp(Vehicle,'DwSarmAarm_SUV_Landy_f','SuspA1');
 Vehicle = sm_car_vehcfg_setSpring(Vehicle,'Axle2_Independent','SHlinA1_SHlinA2_None');
 Vehicle.Chassis.Spring.Axle1 = VDatabase.Spring.SUV_Landy_DW_Linear_A1;
 Vehicle = sm_car_vehcfg_setDamper(Vehicle,'Axle2_Independent','SHlinA1_SHlinA2_None');
@@ -2599,7 +2599,7 @@ veh_ind = veh_ind+1;
 Vehicle = Vehicle_189;
 vehcfg = Vehicle.config;
 
-Vehicle = sm_car_vehcfg_setSusp(Vehicle,'DoubleWishbone_Sedan_Hamba_f','SuspA2');
+Vehicle = sm_car_vehcfg_setSusp(Vehicle,'DwSarmAarm_Sedan_Hamba_f','SuspA2');
 Vehicle = sm_car_vehcfg_setSteer(Vehicle,'Rack_Sedan_Hamba_r','SuspA2');
 
 % Since front suspension (with steering) has been placed on rear
@@ -2643,9 +2643,9 @@ veh_ind = veh_ind+1;
 Vehicle = Vehicle_189;  
 vehcfg = Vehicle.config;
 
-Vehicle = sm_car_vehcfg_setSusp(Vehicle,'SplitLowerArmShockFrontAD_Sedan_Hamba_f','SuspA1');
+Vehicle = sm_car_vehcfg_setSusp(Vehicle,'L3aSlinkfAdam_Sedan_Hamba_f','SuspA1');
 Vehicle = sm_car_vehcfg_setAntiRollBar(Vehicle,'DroplinkRod_Sedan_Hamba_Dam_f','SuspA1');
-Vehicle = sm_car_vehcfg_setSusp(Vehicle,'FiveLinkShockCenterAUNoSteer_Sedan_Hamba_r','SuspA2');
+Vehicle = sm_car_vehcfg_setSusp(Vehicle,'L5SlinkcAuprNS_Sedan_Hamba_r','SuspA2');
 Vehicle = sm_car_vehcfg_setAntiRollBar(Vehicle,'DroplinkRod_Sedan_Hamba_5LUpr_r','SuspA2');
 %Vehicle = sm_car_vehcfg_setTire(Vehicle,'MFMbody_Generic_235_50R24','TireA1');
 %Vehicle = sm_car_vehcfg_setTire(Vehicle,'MFMbody_Generic_235_50R24','TireA2');
@@ -2667,9 +2667,9 @@ veh_ind = veh_ind+1;
 Vehicle = Vehicle_189;  
 vehcfg = Vehicle.config;
 
-Vehicle = sm_car_vehcfg_setSusp(Vehicle,'SplitLowerArmShockRearAD_Sedan_Hamba_f','SuspA1');
+Vehicle = sm_car_vehcfg_setSusp(Vehicle,'L3aSlinkrAdam_Sedan_Hamba_f','SuspA1');
 Vehicle = sm_car_vehcfg_setAntiRollBar(Vehicle,'DroplinkRod_Sedan_Hamba_Dam_f','SuspA1');
-Vehicle = sm_car_vehcfg_setSusp(Vehicle,'FiveLinkShockCenterAUNoSteer_Sedan_Hamba_r','SuspA2');
+Vehicle = sm_car_vehcfg_setSusp(Vehicle,'L5SlinkcAuprNS_Sedan_Hamba_r','SuspA2');
 Vehicle = sm_car_vehcfg_setAntiRollBar(Vehicle,'DroplinkRod_Sedan_Hamba_5LUpr_r','SuspA2');
 %Vehicle = sm_car_vehcfg_setTire(Vehicle,'MFMbody_Generic_235_50R24','TireA1');
 %Vehicle = sm_car_vehcfg_setTire(Vehicle,'MFMbody_Generic_235_50R24','TireA2');
@@ -2761,7 +2761,7 @@ Vehicle = sm_car_vehcfg_setDrv(Vehicle,'A2_D1D2_1D_1D_HL');
 Vehicle = sm_car_vehcfg_setTire(Vehicle,'MFMbody_Generic_213_40R21','TireA1');
 Vehicle = sm_car_vehcfg_setTire(Vehicle,'MFMbody_Generic_213_40R21','TireA2');
 Vehicle = sm_car_vehcfg_setPeopleOnOff(Vehicle,[1 0 0 0 0],'SuspA1');
-Vehicle.Chassis.SuspA1.Linkage                        = VDatabase.Linkage.MacPherson_Sedan_Hamba_f;
+Vehicle.Chassis.SuspA1.Linkage                        = VDatabase.Linkage.MacaAupr_Sedan_Hamba_f;
 Vehicle.Chassis.SuspA1.AntiRollBar                    = VDatabase.AntiRollBar.DroplinkRod_Sedan_Hamba_mc_f;
 Vehicle.Chassis.SuspA2 = VDatabase.Susp.AxleTA2PRNoSteer_Sedan_HambaLG_r;
 Vehicle = sm_car_vehcfg_setSpring(Vehicle,'Axle2_Interconnected','SHlinA1_SHlinA2_None');
@@ -2786,7 +2786,7 @@ veh_ind = veh_ind+1;
 Vehicle = Vehicle_242;  
 vehcfg = Vehicle.config;
 
-Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.MacPhersonSplitLowerArm_Sedan_Hamba_f;
+Vehicle.Chassis.SuspA1.Linkage = VDatabase.Linkage.Macl2Aupr_Sedan_Hamba_f;
 
 % Assemble configuration description in string
 Vehicle.config = strrep(vehcfg,'MacPpanRodNoSteer','MacPSpLApanRodNoSteer');
@@ -2844,6 +2844,30 @@ veh_var_name = ['Vehicle_' pad(num2str(veh_ind),3,'left','0')];
 eval([veh_var_name ' = Vehicle;']);
 save(veh_var_name,veh_var_name);
 disp([pad(veh_var_name,12) ': ' Vehicle.config]);
+
+%% Custom Configuration 107: SedanLG, MFMbody, 2 Motor no cooling S2LAR ARB Damper, 5LinkNoSteer
+veh_ind = veh_ind+1;
+
+Vehicle = Vehicle_189;  
+vehcfg = Vehicle.config;
+
+Vehicle = sm_car_vehcfg_setSusp(Vehicle,'L3aSlinkrAdam_Sedan_Hamba_f','SuspA1');
+Vehicle = sm_car_vehcfg_setAntiRollBar(Vehicle,'DroplinkRod_Sedan_Hamba_Dam_f','SuspA1');
+Vehicle = sm_car_vehcfg_setSusp(Vehicle,'L5SlinkrAupr_Sedan_Hamba_r','SuspA2');
+Vehicle = sm_car_vehcfg_setAntiRollBar(Vehicle,'DroplinkRod_Sedan_Hamba_5LUpr_r','SuspA2');
+Vehicle = sm_car_vehcfg_setSteer(Vehicle,'Rack_Sedan_Hamba_5LUpr_r','SuspA2');
+%Vehicle = sm_car_vehcfg_setTire(Vehicle,'MFMbody_Generic_235_50R24','TireA1');
+%Vehicle = sm_car_vehcfg_setTire(Vehicle,'MFMbody_Generic_235_50R24','TireA2');
+
+% Assemble configuration description in string
+Vehicle.config = 'Hamba_dwb_MFMbody_steady_S2LARarbD_5LlarAU';
+
+% Save under Vehicle_###
+veh_var_name = ['Vehicle_' pad(num2str(veh_ind),3,'left','0')]; 
+eval([veh_var_name ' = Vehicle;']);
+save(veh_var_name,veh_var_name);
+disp([pad(veh_var_name,12) ': ' Vehicle.config]);
+
 
 %% Return to main directory
 curr_proj = simulinkproject;

@@ -8,7 +8,7 @@ set_param([mdlname '/Axle/Visuals'],'popup_vis_point','Off');
 %% Load sample hps and configure KnC tests
 vehInd = '218';
 sm_car_load_vehicle_data('none',vehInd);
-SuspField = 'MacPherson';
+SuspField = 'Maca_Aupr';
 ManeuverForLUT  = sm_car_maneuverdata_knc(0.100,-0.100,0.01,1.0,0.10,500,1200,1200,1200,1200,-0.3);
 
 %% Run KnC test for desired lookup table range - FRONT AXLE
