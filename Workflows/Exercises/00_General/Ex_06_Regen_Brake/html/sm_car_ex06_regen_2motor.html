@@ -6,7 +6,7 @@
    <!--
 This HTML was auto-generated from MATLAB code.
 To make changes, update the MATLAB code and republish this document.
-      --><title>Explore Regenerative Braking</title><meta name="generator" content="MATLAB 9.14"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2025-08-26"><meta name="DC.source" content="sm_car_ex06_regen_2motor.m"><style type="text/css">
+      --><title>Explore Regenerative Braking</title><meta name="generator" content="MATLAB 9.14"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2026-12-02"><meta name="DC.source" content="sm_car_ex06_regen_2motor.m"><style type="text/css">
 html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
 
 html { min-height:100%; margin-bottom:1px; }
@@ -69,7 +69,7 @@ table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px soli
 
   </style></head><body><div class="content"><h1>Explore Regenerative Braking</h1><!--introduction--><p>The commands below run the vehicle through a braking test so that we can see how torque from the regenerative braking system and conventional brakes is blended by a serial regenerative braking algorithm.  The driver accelerates, releases the accelerator pedal, and then applies the brakes. The level of braking requested by the driver is different in the two events. We can see differences in the torque applied by the regenerative and conventional brakes, both during the maneuver and in the two separate tests. We plot data from Simscape Logging in the Simulink Data Inspector to explore the simulation results.</p><!--/introduction--><h2>Contents</h2><div><ul><li><a href="#1">Step 1: Open Model</a></li><li><a href="#2">Step 2: Configure Model to Stream Simscape Logging to Simulink Data Inspector</a></li><li><a href="#3">Step 3: Configure Vehicle Model</a></li><li><a href="#6">Step 4: Select Event</a></li><li><a href="#7">Step 5: Modify Event</a></li><li><a href="#8">Step 6: Run simulation with nominal brake request</a></li><li><a href="#9">Step 7: Explore simulation results in Simulink Data Inspector</a></li><li><a href="#10">Step 8: Create custom plot using MATLAB</a></li><li><a href="#11">Step 9: Increase braking request</a></li><li><a href="#12">Step 10: Run simulation with increased braking request</a></li><li><a href="#13">Step 11: Add simulation results to the Simulink Data Inspector</a></li><li><a href="#14">Step 12: Create custom plot using MATLAB</a></li></ul></div><h2 id="1">Step 1: Open Model</h2><p>This can be done from the MATLAB UI, project shortcut, or MATLAB Command line.</p><pre class="codeinput">mdl = <span class="string">'sm_car'</span>;
 open_system(mdl)
-</pre><img vspace="5" hspace="5" src="sm_car_ex06_regen_2motor_01.png" alt=""> <h2 id="2">Step 2: Configure Model to Stream Simscape Logging to Simulink Data Inspector</h2><p>This can be done from the MATLAB Command line or Configuration Panel</p><pre class="codeinput">set_param(mdl,<span class="string">'SimscapeLogToSDI'</span>,<span class="string">'on'</span>)
+</pre><img vspace="5" hspace="5" src="sm_car_ex06_regen_2motor_01.png" alt=""> <h2 id="2">Step 2: Configure Model to Stream Simscape Logging to Simulink Data Inspector</h2><p>This can be done from the MATLAB Command line or Configuration Panel</p><pre class="codeinput">set_param(mdl,<span class="string">'InspectSignalLogs'</span>,<span class="string">'on'</span>)
 </pre><h2 id="3">Step 3: Configure Vehicle Model</h2><p>This can be done from the MATLAB UI or the MATLAB Command line.  It involves loading a data structure into the MATLAB workspace that includes the desired vehicle model configuration and parameters</p><pre class="codeinput">sm_car_load_vehicle_data(mdl,<span class="string">'197'</span>); <span class="comment">% Multibody tire, R21b and higher</span>
 sm_car_load_trailer_data(<span class="string">'sm_car'</span>,<span class="string">'None'</span>);
 sm_car_config_vehicle(<span class="string">'sm_car'</span>,true);
@@ -94,15 +94,8 @@ Maneuver.Brake.rPedal.Value(3:4) = [0.5 0.5];
 sm_car_plot_maneuver(Maneuver)
 subplot(311);
 set(gca,<span class="string">'XLim'</span>, [0 30])
-</pre><img vspace="5" hspace="5" src="sm_car_ex06_regen_2motor_05.png" alt=""> <h2 id="8">Step 6: Run simulation with nominal brake request</h2><p>This can be done from Simulink or from the MATLAB command line.</p><pre class="codeinput">sim(mdl)
-</pre><pre class="codeoutput">Warning: '&lt;a
-href="matlab:slprivate('open_and_hilite_port_hyperlink',
-'hilite', ['sm_car/Controller/Battery 2 Motor/Spring
-Damper'], 'Inport', 1);"&gt;Input Port 1&lt;/a&gt;' of '&lt;a
-href="matlab:open_and_hilite_hyperlink
-('sm_car/Controller/Battery 2 Motor/Spring
-Damper','error')"&gt;sm_car/Controller/Battery 2
-Motor/Spring Damper&lt;/a&gt;' is not connected. 
+</pre><img vspace="5" hspace="5" src="sm_car_ex06_regen_2motor_05.png" alt=""> <h2 id="8">Step 6: Run simulation with nominal brake request</h2><p>This can be done from Simulink or from the MATLAB command line.</p><pre class="codeinput">close(h1_sm_car_maneuver)
+sim(mdl)
 </pre><h2 id="9">Step 7: Explore simulation results in Simulink Data Inspector</h2><p>Use the Simulink Data Inspector to plot the following quantities.</p><p>
 <table border=1><tr>
 <td><b>Vehicle Body Speed</b><br>VehBus.Chassis.Body.CG.vx</td>
@@ -117,15 +110,8 @@ Maneuver.Brake.rPedal.Value(3:4) = [0.7 0.7];
 sm_car_plot_maneuver(Maneuver)
 subplot(311);
 set(gca,<span class="string">'XLim'</span>, [0 30])
-</pre><img vspace="5" hspace="5" src="sm_car_ex06_regen_2motor_08.png" alt=""> <h2 id="12">Step 10: Run simulation with increased braking request</h2><p>This can be done from Simulink or from the MATLAB command line.</p><pre class="codeinput">sim(mdl)
-</pre><pre class="codeoutput">Warning: '&lt;a
-href="matlab:slprivate('open_and_hilite_port_hyperlink',
-'hilite', ['sm_car/Controller/Battery 2 Motor/Spring
-Damper'], 'Inport', 1);"&gt;Input Port 1&lt;/a&gt;' of '&lt;a
-href="matlab:open_and_hilite_hyperlink
-('sm_car/Controller/Battery 2 Motor/Spring
-Damper','error')"&gt;sm_car/Controller/Battery 2
-Motor/Spring Damper&lt;/a&gt;' is not connected. 
+</pre><img vspace="5" hspace="5" src="sm_car_ex06_regen_2motor_08.png" alt=""> <h2 id="12">Step 10: Run simulation with increased braking request</h2><p>This can be done from Simulink or from the MATLAB command line.</p><pre class="codeinput">close(h1_sm_car_maneuver)
+sim(mdl)
 </pre><h2 id="13">Step 11: Add simulation results to the Simulink Data Inspector</h2><p>Use the Simulink Data Inspector to plot the following quantities from the both runs.</p><pre class="codeinput">sm_car_ex06_regen_2motor_plot2
 </pre><img vspace="5" hspace="5" src="sm_car_ex06_regen_2motor_09.png" alt=""> <h2 id="14">Step 12: Create custom plot using MATLAB</h2><p>To see the total torque applied at the wheel, we need to add quantities from 2 motors and four brake rotors, and we have to factor in gear ratios.  This plot uses MATLAB to calculate the equivalent torque at the wheels.</p><pre class="codeinput">sm_car_plot8regen(logsout_sm_car)
 </pre><img vspace="5" hspace="5" src="sm_car_ex06_regen_2motor_10.png" alt=""> <pre class="codeinput">close <span class="string">all</span>
@@ -153,7 +139,7 @@ open_system(mdl)
 
 %% Step 2: Configure Model to Stream Simscape Logging to Simulink Data Inspector
 % This can be done from the MATLAB Command line or Configuration Panel
-set_param(mdl,'SimscapeLogToSDI','on')
+set_param(mdl,'InspectSignalLogs','on')
 
 %% Step 3: Configure Vehicle Model
 % This can be done from the MATLAB UI or the MATLAB Command line.  It
@@ -210,7 +196,7 @@ set(gca,'XLim', [0 30])
 
 %% Step 6: Run simulation with nominal brake request
 % This can be done from Simulink or from the MATLAB command line.
-
+close(h1_sm_car_maneuver)
 sim(mdl)
 
 %% Step 7: Explore simulation results in Simulink Data Inspector
@@ -247,7 +233,7 @@ set(gca,'XLim', [0 30])
 
 %% Step 10: Run simulation with increased braking request
 % This can be done from Simulink or from the MATLAB command line.
-
+close(h1_sm_car_maneuver)
 sim(mdl)
 
 %% Step 11: Add simulation results to the Simulink Data Inspector

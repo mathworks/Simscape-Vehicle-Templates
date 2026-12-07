@@ -10,12 +10,12 @@ suspCheckInd = 1; % Pick suspension from set below
 switch suspCheckInd
     case 1
         sm_car_load_vehicle_data('none','189');
-        SuspField = 'DoubleWishbone';
+        SuspField = 'Dw_Sarm_Aarm';
         ManeuverForLUT  = sm_car_maneuverdata_knc(0.15, -0.15, 0.01,0.05,0.03,500,1200,1200,1200,1200,-0.3);
         ManeuverForTest = sm_car_maneuverdata_knc(0.145,-0.145,0.01,0.05,0.03,500,1200,1200,1200,1200,-0.3);
     case 2
         sm_car_load_vehicle_data('none','000');
-        SuspField = 'DoubleWishbone';
+        SuspField = 'Dw_Sarm_Aarm';
         ManeuverForLUT  = sm_car_maneuverdata_knc(0.15, -0.15, 0.01,0.05,0.03,500,1200,1200,1200,1200,-0.3);
         ManeuverForTest = sm_car_maneuverdata_knc(0.145,-0.145,0.01,0.05,0.03,500,1200,1200,1200,1200,-0.3);
     case 3
