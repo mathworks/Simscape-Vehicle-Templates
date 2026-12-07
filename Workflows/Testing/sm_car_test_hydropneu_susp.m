@@ -61,4 +61,4 @@ grid on
 title('Comparison Hydropneumatic Spring Setting')
 
 % If required, save image
-saveas(gcf,[mfilename '.png'])
+%saveas(gcf,[mfilename '.png'])

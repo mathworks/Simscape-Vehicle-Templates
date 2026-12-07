@@ -9,7 +9,7 @@ To make changes, update the MATLAB code and republish this document.
 <title>Explore Regenerative Braking</title>
 <meta name="generator" content="MATLAB 24.2">
 <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
-<meta name="DC.date" content="2026-07-05">
+<meta name="DC.date" content="2026-12-02">
 <meta name="DC.source" content="sm_car_ex06_regen_2motor.m">
 <style type="text/css">
 html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
@@ -128,7 +128,7 @@ open_system(mdl)
 </pre>
 <img vspace="5" hspace="5" src="sm_car_ex06_regen_2motor_01.png" alt=""> <h2 id="2">Step 2: Configure Model to Stream Simscape Logging to Simulink Data Inspector</h2>
 <p>This can be done from the MATLAB Command line or Configuration Panel</p>
-<pre class="codeinput">set_param(mdl,<span class="string">'SimscapeLogToSDI'</span>,<span class="string">'on'</span>)
+<pre class="codeinput">set_param(mdl,<span class="string">'InspectSignalLogs'</span>,<span class="string">'on'</span>)
 </pre>
 <h2 id="3">Step 3: Configure Vehicle Model</h2>
 <p>This can be done from the MATLAB UI or the MATLAB Command line. It involves loading a data structure into the MATLAB workspace that includes the desired vehicle model configuration and parameters</p>
@@ -171,7 +171,8 @@ set(gca,<span class="string">'XLim'</span>, [0 30])
 </pre>
 <img vspace="5" hspace="5" src="sm_car_ex06_regen_2motor_05.png" alt=""> <h2 id="8">Step 6: Run simulation with nominal brake request</h2>
 <p>This can be done from Simulink or from the MATLAB command line.</p>
-<pre class="codeinput">sim(mdl)
+<pre class="codeinput">close(h1_sm_car_maneuver)
+sim(mdl)
 </pre>
 <h2 id="9">Step 7: Explore simulation results in Simulink Data Inspector</h2>
 <p>Use the Simulink Data Inspector to plot the following quantities.</p>
@@ -200,7 +201,8 @@ set(gca,<span class="string">'XLim'</span>, [0 30])
 </pre>
 <img vspace="5" hspace="5" src="sm_car_ex06_regen_2motor_08.png" alt=""> <h2 id="12">Step 10: Run simulation with increased braking request</h2>
 <p>This can be done from Simulink or from the MATLAB command line.</p>
-<pre class="codeinput">sim(mdl)
+<pre class="codeinput">close(h1_sm_car_maneuver)
+sim(mdl)
 </pre>
 <h2 id="13">Step 11: Add simulation results to the Simulink Data Inspector</h2>
 <p>Use the Simulink Data Inspector to plot the following quantities from the both runs.</p>
@@ -241,7 +243,7 @@ open_system(mdl)
 
 %% Step 2: Configure Model to Stream Simscape Logging to Simulink Data Inspector
 % This can be done from the MATLAB Command line or Configuration Panel
-set_param(mdl,'SimscapeLogToSDI','on')
+set_param(mdl,'InspectSignalLogs','on')
 
 %% Step 3: Configure Vehicle Model
 % This can be done from the MATLAB UI or the MATLAB Command line.  It
@@ -298,7 +300,7 @@ set(gca,'XLim', [0 30])
 
 %% Step 6: Run simulation with nominal brake request
 % This can be done from Simulink or from the MATLAB command line.
-
+close(h1_sm_car_maneuver)
 sim(mdl)
 
 %% Step 7: Explore simulation results in Simulink Data Inspector
@@ -335,7 +337,7 @@ set(gca,'XLim', [0 30])
 
 %% Step 10: Run simulation with increased braking request
 % This can be done from Simulink or from the MATLAB command line.
-
+close(h1_sm_car_maneuver)
 sim(mdl)
 
 %% Step 11: Add simulation results to the Simulink Data Inspector

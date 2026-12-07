@@ -17,10 +17,10 @@ preset_num = '189'; % Double Wishbone
 sm_car_load_vehicle_data('none',preset_num);
 
 % Enable bushings
-Vehicle = sm_car_vehcfg_setSusp(Vehicle,'DoubleWishbone_Sedan_Hamba_f','SuspA1');
+Vehicle = sm_car_vehcfg_setSusp(Vehicle,'DwSarmAarm_Sedan_Hamba_f','SuspA1');
 Vehicle = sm_car_vehcfg_setSubframeConn(Vehicle,'A1','UA','BushArm_AxRad_Sef_DW_UA');
 Vehicle = sm_car_vehcfg_setSubframeConn(Vehicle,'A1','LA','BushArm_AxRad_Sef_DW_LA');
-Vehicle = sm_car_vehcfg_setSusp(Vehicle,'DoubleWishboneA_Sedan_Hamba_r','SuspA2');
+Vehicle = sm_car_vehcfg_setSusp(Vehicle,'DwSarmAarmNSC_Sedan_Hamba_r','SuspA2');
 Vehicle = sm_car_vehcfg_setSubframeConn(Vehicle,'A2','UA','BushArm_AxRad_Sef_DW_UA');
 Vehicle = sm_car_vehcfg_setSubframeConn(Vehicle,'A2','LA','BushArm_AxRad_Sef_DW_LA');
 

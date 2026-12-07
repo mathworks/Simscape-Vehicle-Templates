@@ -20,7 +20,7 @@ open_system(mdl)
 
 %% Step 2: Configure Model to Stream Simscape Logging to Simulink Data Inspector
 % This can be done from the MATLAB Command line or Configuration Panel
-set_param(mdl,'SimscapeLogToSDI','on')
+set_param(mdl,'InspectSignalLogs','on')
 
 %% Step 3: Configure Vehicle Model
 % This can be done from the MATLAB UI or the MATLAB Command line.  It
@@ -77,7 +77,7 @@ set(gca,'XLim', [0 30])
 
 %% Step 6: Run simulation with nominal brake request
 % This can be done from Simulink or from the MATLAB command line.
-
+close(h1_sm_car_maneuver)
 sim(mdl)
 
 %% Step 7: Explore simulation results in Simulink Data Inspector
@@ -114,7 +114,7 @@ set(gca,'XLim', [0 30])
 
 %% Step 10: Run simulation with increased braking request
 % This can be done from Simulink or from the MATLAB command line.
-
+close(h1_sm_car_maneuver)
 sim(mdl)
 
 %% Step 11: Add simulation results to the Simulink Data Inspector

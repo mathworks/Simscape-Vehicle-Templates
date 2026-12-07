@@ -9,7 +9,7 @@ To make changes, update the MATLAB code and republish this document.
 <title>Tuning Suspension Hardpoints to Meet Vehicle Performance Metrics</title>
 <meta name="generator" content="MATLAB 24.2">
 <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
-<meta name="DC.date" content="2026-07-05">
+<meta name="DC.date" content="2026-11-30">
 <meta name="DC.source" content="sm_car_sweep_optim_test.m">
 <style type="text/css">
 html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
@@ -118,9 +118,9 @@ sm_car_config_variants(mdl);
 <img vspace="5" hspace="5" src="sm_car_sweep_optim_test_01.png" alt=""> <h2 id="2">Suspension Model</h2>
 <p>This is the structure of the suspension. The entire suspension is parameterized based on hardpoints. Those hardpoints are defined based on [x y z] locations relative to a common reference point. In the default set of data provided, that reference point is on the ground at the point midway between where the left and right tires touch the ground.</p>
 <p>
-<a href="matlab:open_system('testrig_quarter_car');open_system('testrig_quarter_car/Linkage/FiveLinkShockFront','force');">Open Subsystem</a>
+<a href="matlab:open_system('testrig_quarter_car');open_system('testrig_quarter_car/Linkage/L5%20Slinkf%20Alinkr','force');">Open Subsystem</a>
 </p>
-<pre class="codeinput">open_system(<span class="string">'sm_car/Vehicle/Vehicle/Chassis/SuspA1/Linkage/Linkage L/FiveLinkShockFront'</span>,<span class="string">'force'</span>);
+<pre class="codeinput">open_system(<span class="string">'sm_car/Vehicle/Vehicle/Chassis/SuspA1/Linkage/Linkage L/L5 Slinkf Alinkr'</span>,<span class="string">'force'</span>);
 </pre>
 <img vspace="5" hspace="5" src="sm_car_sweep_optim_test_02.png" alt=""> <h2 id="3">Define Sets of Values for Parameter Sweep</h2>
 <p>The portion of the design space that will be tested is defined by selecting hardpoint coordinates and a set of values for that coordinate. In this example, we vary the z-coordinate for both ends of the track rod in the steering system. MATLAB will test each combination of values for the two points and plot the result. Any number of coordinates can be used for the sweep, we limited it to two in the example so that we could plot the results as a surface.</p>
@@ -148,22 +148,22 @@ sim(mdl)
 <pre class="codeinput">[simInput, simOut] = sm_car_sweep_run(mdl,Vehicle,par_list);
 CarMetricsSet = sm_car_sweep_plot_runs(simInput,simOut,<span class="string">'aRoll'</span>);
 </pre>
-<pre class="codeoutput">[05-Jul-2026 08:22:33] Running simulations...
-[05-Jul-2026 08:23:01] Completed 1 of 15 simulation runs
-[05-Jul-2026 08:23:14] Completed 2 of 15 simulation runs
-[05-Jul-2026 08:23:26] Completed 3 of 15 simulation runs
-[05-Jul-2026 08:23:35] Completed 4 of 15 simulation runs
-[05-Jul-2026 08:23:47] Completed 5 of 15 simulation runs
-[05-Jul-2026 08:23:58] Completed 6 of 15 simulation runs
-[05-Jul-2026 08:24:10] Completed 7 of 15 simulation runs
-[05-Jul-2026 08:24:21] Completed 8 of 15 simulation runs
-[05-Jul-2026 08:24:31] Completed 9 of 15 simulation runs
-[05-Jul-2026 08:24:42] Completed 10 of 15 simulation runs
-[05-Jul-2026 08:24:52] Completed 11 of 15 simulation runs
-[05-Jul-2026 08:25:02] Completed 12 of 15 simulation runs
-[05-Jul-2026 08:25:16] Completed 13 of 15 simulation runs
-[05-Jul-2026 08:25:28] Completed 14 of 15 simulation runs
-[05-Jul-2026 08:25:40] Completed 15 of 15 simulation runs
+<pre class="codeoutput">[30-Nov-2026 04:25:47] Running simulations...
+[30-Nov-2026 04:26:17] Completed 1 of 15 simulation runs
+[30-Nov-2026 04:26:29] Completed 2 of 15 simulation runs
+[30-Nov-2026 04:26:41] Completed 3 of 15 simulation runs
+[30-Nov-2026 04:26:51] Completed 4 of 15 simulation runs
+[30-Nov-2026 04:27:02] Completed 5 of 15 simulation runs
+[30-Nov-2026 04:27:13] Completed 6 of 15 simulation runs
+[30-Nov-2026 04:27:26] Completed 7 of 15 simulation runs
+[30-Nov-2026 04:27:36] Completed 8 of 15 simulation runs
+[30-Nov-2026 04:27:47] Completed 9 of 15 simulation runs
+[30-Nov-2026 04:27:58] Completed 10 of 15 simulation runs
+[30-Nov-2026 04:28:07] Completed 11 of 15 simulation runs
+[30-Nov-2026 04:28:18] Completed 12 of 15 simulation runs
+[30-Nov-2026 04:28:31] Completed 13 of 15 simulation runs
+[30-Nov-2026 04:28:41] Completed 14 of 15 simulation runs
+[30-Nov-2026 04:28:51] Completed 15 of 15 simulation runs
 </pre>
 <img vspace="5" hspace="5" src="sm_car_sweep_optim_test_03.png" alt=""> <img vspace="5" hspace="5" src="sm_car_sweep_optim_test_04.png" alt=""> <h2 id="5">Display and Plot Performance Metrics Obtained from Sweep</h2>
 <p>The parameter values tested and performance metric are shown in a table. For tests with two performance metrics, a surface plot is shown. The surface plot shows how the performance metric varies as the parameter values are modified.</p>
@@ -201,19 +201,19 @@ SweepTableMxRoll =
     _________________    __________________    ______________    ___________________
 
            0.2                  0.19                1.194               "deg"       
-           0.2                  0.23              0.95951               "deg"       
-           0.2                  0.27              0.76378               "deg"       
+           0.2                  0.23              0.95924               "deg"       
+           0.2                  0.27              0.76375               "deg"       
           0.22                  0.19               1.3094               "deg"       
-          0.22                  0.23               1.0698               "deg"       
-          0.22                  0.27              0.86634               "deg"       
-          0.24                  0.19                1.416               "deg"       
-          0.24                  0.23               1.1758               "deg"       
-          0.24                  0.27              0.96806               "deg"       
+          0.22                  0.23               1.0699               "deg"       
+          0.22                  0.27              0.86697               "deg"       
+          0.24                  0.19               1.4159               "deg"       
+          0.24                  0.23               1.1755               "deg"       
+          0.24                  0.27              0.96811               "deg"       
           0.26                  0.19               1.5129               "deg"       
-          0.26                  0.23               1.2782               "deg"       
-          0.26                  0.27                1.065               "deg"       
-          0.28                  0.19               1.5951               "deg"       
-          0.28                  0.23               1.3749               "deg"       
+          0.26                  0.23               1.2789               "deg"       
+          0.26                  0.27               1.0657               "deg"       
+          0.28                  0.19               1.5955               "deg"       
+          0.28                  0.23               1.3745               "deg"       
           0.28                  0.27               1.1604               "deg"       
 
 </pre>
@@ -236,32 +236,32 @@ ans =
          Names          Values    Units       Description   
     ________________    ______    _____    _________________
 
-    "Max Roll Angle"    1.1758    "deg"    "Body Roll Angle"
+    "Max Roll Angle"    1.1755    "deg"    "Body Roll Angle"
 
 
 
 Iter     Func-count       f(x)      MeshSize     Method
-    0           1        1.17581          0.04      
-    1           5        1.12055          0.08     Successful Poll
-    2           9        1.01618          0.16     Successful Poll
-    3          11        1.01618          0.04     Refine Mesh
-    4          15       0.962214          0.08     Successful Poll
-    5          18       0.862144          0.16     Successful Poll
-    6          20       0.862144          0.04     Refine Mesh
-    7          24       0.808441          0.08     Successful Poll
-    8          26       0.808441          0.02     Refine Mesh
-    9          29       0.786285          0.04     Successful Poll
-   10          31       0.786285          0.01     Refine Mesh
-   11          34        0.77471          0.02     Successful Poll
-   12          36        0.77471         0.005     Refine Mesh
-   13          39       0.769278          0.01     Successful Poll
-   14          41       0.769278        0.0025     Refine Mesh
-   15          44       0.766568         0.005     Successful Poll
-   16          45       0.766568       0.00125     Refine Mesh
-   17          47       0.764992        0.0025     Successful Poll
-   18          48       0.764992      0.000625     Refine Mesh
+    0           1         1.1755          0.04      
+    1           5        1.12034          0.08     Successful Poll
+    2           9        1.01597          0.16     Successful Poll
+    3          11        1.01597          0.04     Refine Mesh
+    4          15       0.961809          0.08     Successful Poll
+    5          18       0.862105          0.16     Successful Poll
+    6          20       0.862105          0.04     Refine Mesh
+    7          24       0.809132          0.08     Successful Poll
+    8          26       0.809132          0.02     Refine Mesh
+    9          29       0.785996          0.04     Successful Poll
+   10          31       0.785996          0.01     Refine Mesh
+   11          34       0.775045          0.02     Successful Poll
+   12          36       0.775045         0.005     Refine Mesh
+   13          39       0.768955          0.01     Successful Poll
+   14          41       0.768955        0.0025     Refine Mesh
+   15          44       0.766574         0.005     Successful Poll
+   16          45       0.766574       0.00125     Refine Mesh
+   17          47       0.764803        0.0025     Successful Poll
+   18          48       0.764803      0.000625     Refine Mesh
 patternsearch stopped because the mesh size was less than options.MeshTolerance.
-Elapsed time for optimization = 487.0672
+Elapsed time for optimization = 587.0114
  
 Metrics with Optimized Set of Parameter Values
 
@@ -272,7 +272,7 @@ CarMetricsSummary =
          Names          StartValue    FinalValues    tgtValue    Units       Description   
     ________________    __________    ___________    ________    _____    _________________
 
-    "Max Roll Angle"      1.1758        0.76499         0        "deg"    "Body Roll Angle"
+    "Max Roll Angle"      1.1755        0.7648          0        "deg"    "Body Roll Angle"
 
 
 paramSummary =
@@ -300,7 +300,7 @@ paramSummary =
 <img vspace="5" hspace="5" src="sm_car_sweep_optim_test_08.png" alt=""> <pre class="codeinput">
 <span class="comment">%close all</span>
 </pre>
-<p class="footer">Copyright 2025 The MathWorks, Inc.<br>
+<p class="footer">Copyright 2025-2026 The MathWorks, Inc.<br>
 <a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2024b</a>
 <br>
 </p>
@@ -324,7 +324,7 @@ paramSummary =
 %
 % The documentation below shows the steps performed on sm_car.slx.  
 %
-% Copyright 2025 The MathWorks, Inc.
+% Copyright 2025-2026 The MathWorks, Inc.
 
 %% Vehicle Model
 %
@@ -349,9 +349,9 @@ sm_car_config_variants(mdl);
 % set of data provided, that reference point is on the ground at the
 % point midway between where the left and right tires touch the ground.
 %
-% <matlab:open_system('testrig_quarter_car');open_system('testrig_quarter_car/Linkage/FiveLinkShockFront','force'); Open Subsystem>
+% <matlab:open_system('testrig_quarter_car');open_system('testrig_quarter_car/Linkage/L5%20Slinkf%20Alinkr','force'); Open Subsystem>
 
-open_system('sm_car/Vehicle/Vehicle/Chassis/SuspA1/Linkage/Linkage L/FiveLinkShockFront','force');
+open_system('sm_car/Vehicle/Vehicle/Chassis/SuspA1/Linkage/Linkage L/L5 Slinkf Alinkr','force');
 
 %% Define Sets of Values for Parameter Sweep
 %
