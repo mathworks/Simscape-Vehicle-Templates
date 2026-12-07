@@ -9,7 +9,7 @@ To make changes, update the MATLAB code and republish this document.
 <title>Simscape Vehicle Library, KnC Tests, Quarter Car Testrig</title>
 <meta name="generator" content="MATLAB 24.1">
 <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
-<meta name="DC.date" content="2026-03-16">
+<meta name="DC.date" content="2026-11-29">
 <meta name="DC.source" content="testrig_quarter_car_results.m">
 <style type="text/css">
 html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
@@ -434,29 +434,29 @@ TSuspMetrics =
                     Names                      Values         Units                    Description              
     _____________________________________    ___________    _________    _______________________________________
 
-    "Toe"                                     3.0849e-15    "deg"        "+Toe In"                              
+    "Toe"                                     2.1214e-14    "deg"        "+Toe In"                              
     "Camber"                                 -2.5444e-14    "deg"        "+Top Out"                             
     "Caster"                                       15.84    "deg"        "+Top Rear of WC"                      
     "KPI"                                         2.7474    "deg"        "+Top Inside Bottom"                   
     "Camber Change per Toe Change"              -0.28371    "deg/deg"    "+/-1 deg"                             
-    "Bump Steer"                                  4.0431    "deg/m"      "+/- 10mm, +Toe In"                    
-    "Bump Camber"                                -24.303    "deg/m"      "+/- 10mm, +Top Out"                   
+    "Bump Steer"                                  4.0391    "deg/m"      "+/- 10mm, +Toe In"                    
+    "Bump Camber"                                -24.301    "deg/m"      "+/- 10mm, +Top Out"                   
     "Bump Caster"                                 27.729    "deg/m"      "+/- 10mm, +Caster Decrease"           
     "Caster Trail"                                120.66    "mm"         "+Forward of Contact Patch"            
-    "Scrub Radius"                                8.4778    "mm"         "+Inside Wheel Center"                 
-    "Hub Long Offset"                            0.78525    "mm"         "+Forward of WC"                       
-    "Hub Lat Offset"                              28.753    "mm"         "+Inside Wheel Center"                 
-    "Suspension Rate"                             80.286    "N/mm"       "+/-20mm, Wheel Center"                
+    "Scrub Radius"                                8.4919    "mm"         "+Inside Wheel Center"                 
+    "Hub Long Offset"                            0.78554    "mm"         "+Forward of WC"                       
+    "Hub Lat Offset"                              28.767    "mm"         "+Inside Wheel Center"                 
+    "Suspension Rate"                             80.287    "N/mm"       "+/-20mm, Wheel Center"                
     "Ride Rate"                                   63.628    "N/mm"       "+/-20mm, Contact Patch"               
     "Ride Frequency"                             0.31592    "Hz"         "Uses Ride Rate"                       
     "Wheel Travel Bump"                           0.1964    "mm"         "Up"                                   
     "Wheel Travel Rebound"                      -0.13268    "mm"         "Down"                                 
     "Wheel Travel Total"                         0.32908    "mm"         "Up+Down"                              
-    "WC Recession Long"                         0.031254    "mm/m"       "+Backwards"                           
-    "WC Recession Lat"                        -0.0047309    "mm/m"       "+In"                                  
+    "WC Recession Long"                         0.031249    "mm/m"       "+Backwards"                           
+    "WC Recession Lat"                        -0.0047181    "mm/m"       "+In"                                  
     "Spring Ratio"                               0.75431    "1"          "Spring Disp/WC Disp"                  
     "Damper Ratio"                               0.75431    "1"          "Damper Disp/WC Disp"                  
-    "Roll Steer"                                 0.23536    "deg"        "+/-2deg Roll, +Toe In"                
+    "Roll Steer"                                 0.23535    "deg"        "+/-2deg Roll, +Toe In"                
     "Roll Camber"                                -1.6932    "deg"        "+/-2deg Roll, +Top Out"               
     "Roll Stiffness"                                1380    "N*m/deg"    "+/-2deg Roll, Wheel Center"           
     "Roll Stiffness Total"                        1355.4    "N*m/deg"    "+/-2deg Roll, Contact Patch"          
@@ -469,19 +469,19 @@ TSuspMetrics =
     "TCD Kerb to Kerb"                                 0    "m"          "To Outer Front Wheel"                 
     "TCD Wall to Wall"                                 0    "m"          "To Outer Front Body Corner"           
     "Max Rack Force"                               7.726    "kN"         "From Applied Forces and Torques"      
-    "Toe/Align Torque (In)"                  -1.2249e-14    "deg/kN"     "In Phase"                             
-    "Toe/Align Torque (Out)"                  1.4377e-14    "deg/kN"     "Out Phase"                            
-    "Toe/Lat Force (In)"                     -1.0824e-14    "deg/kN"     "In Phase"                             
-    "Toe/Lat Force (Out)"                    -1.7815e-14    "deg/kN"     "Out Phase"                            
-    "Camber/Lat Force (In)"                            0    "deg/kN"     "In Phase"                             
-    "Camber/Lat Force (Out)"                  1.0602e-14    "deg/kN"     "Out Phase"                            
-    "Lat Compliance WCtr/Lat Force (In)"     -1.8504e-13    "mm/kN"      "In Phase"                             
-    "Lat Compliance WCtr/Lat Force (Out)"    -1.3878e-13    "mm/kN"      "Out Phase"                            
-    "Lat Compliance CP/Lat Force (In)"        4.6259e-14    "mm/kN"      "In Phase"                             
-    "Lat Compliance CP/Lat Force (Out)"      -4.6259e-14    "mm/kN"      "Out Phase"                            
-    "Long Compliance Steer Braking"           -1.109e-15    "deg/kN"     "0:1kN, +Toe In"                       
-    "Long Compliance Steer Tracking"         -2.6923e-15    "deg/kN"     "-1:+1kN, +Toe In"                     
-    "WC Long Compliance"                     -1.0908e-17    "mm/kN"      "0:-1kN"                               
+    "Toe/Align Torque (In)"                   -4.433e-14    "deg/kN"     "In Phase"                             
+    "Toe/Align Torque (Out)"                 -2.2282e-14    "deg/kN"     "Out Phase"                            
+    "Toe/Lat Force (In)"                     -1.2382e-14    "deg/kN"     "In Phase"                             
+    "Toe/Lat Force (Out)"                     -6.777e-15    "deg/kN"     "Out Phase"                            
+    "Camber/Lat Force (In)"                  -2.6505e-15    "deg/kN"     "In Phase"                             
+    "Camber/Lat Force (Out)"                 -1.0602e-14    "deg/kN"     "Out Phase"                            
+    "Lat Compliance WCtr/Lat Force (In)"      4.6259e-14    "mm/kN"      "In Phase"                             
+    "Lat Compliance WCtr/Lat Force (Out)"     4.6259e-14    "mm/kN"      "Out Phase"                            
+    "Lat Compliance CP/Lat Force (In)"        3.2382e-13    "mm/kN"      "In Phase"                             
+    "Lat Compliance CP/Lat Force (Out)"       4.1633e-13    "mm/kN"      "Out Phase"                            
+    "Long Compliance Steer Braking"          -1.3835e-14    "deg/kN"     "0:1kN, +Toe In"                       
+    "Long Compliance Steer Tracking"          -7.549e-15    "deg/kN"     "-1:+1kN, +Toe In"                     
+    "WC Long Compliance"                      3.2016e-18    "mm/kN"      "0:-1kN"                               
 
 </pre>
 <h2 id="15">Five Link, Shock to Lower Arm Front, Constraints</h2>
@@ -493,30 +493,30 @@ TSuspMetrics =
                     Names                      Values         Units                    Description              
     _____________________________________    ___________    _________    _______________________________________
 
-    "Toe"                                      4.895e-15    "deg"        "+Toe In"                              
+    "Toe"                                     2.0152e-14    "deg"        "+Toe In"                              
     "Camber"                                 -3.8167e-14    "deg"        "+Top Out"                             
     "Caster"                                       15.84    "deg"        "+Top Rear of WC"                      
     "KPI"                                         2.7474    "deg"        "+Top Inside Bottom"                   
     "Camber Change per Toe Change"              -0.28371    "deg/deg"    "+/-1 deg"                             
-    "Bump Steer"                                  4.0309    "deg/m"      "+/- 10mm, +Toe In"                    
-    "Bump Camber"                                -24.297    "deg/m"      "+/- 10mm, +Top Out"                   
-    "Bump Caster"                                 27.728    "deg/m"      "+/- 10mm, +Caster Decrease"           
+    "Bump Steer"                                   4.033    "deg/m"      "+/- 10mm, +Toe In"                    
+    "Bump Camber"                                -24.298    "deg/m"      "+/- 10mm, +Top Out"                   
+    "Bump Caster"                                 27.732    "deg/m"      "+/- 10mm, +Caster Decrease"           
     "Caster Trail"                                120.66    "mm"         "+Forward of Contact Patch"            
-    "Scrub Radius"                                8.4837    "mm"         "+Inside Wheel Center"                 
-    "Hub Long Offset"                            0.78474    "mm"         "+Forward of WC"                       
-    "Hub Lat Offset"                              28.759    "mm"         "+Inside Wheel Center"                 
+    "Scrub Radius"                                 8.483    "mm"         "+Inside Wheel Center"                 
+    "Hub Long Offset"                            0.78462    "mm"         "+Forward of WC"                       
+    "Hub Lat Offset"                              28.758    "mm"         "+Inside Wheel Center"                 
     "Suspension Rate"                             74.238    "N/mm"       "+/-20mm, Wheel Center"                
-    "Ride Rate"                                   59.768    "N/mm"       "+/-20mm, Contact Patch"               
+    "Ride Rate"                                   59.769    "N/mm"       "+/-20mm, Contact Patch"               
     "Ride Frequency"                             0.30619    "Hz"         "Uses Ride Rate"                       
-    "Wheel Travel Bump"                          0.20601    "mm"         "Up"                                   
-    "Wheel Travel Rebound"                      -0.13114    "mm"         "Down"                                 
-    "Wheel Travel Total"                         0.33715    "mm"         "Up+Down"                              
-    "WC Recession Long"                          0.03124    "mm/m"       "+Backwards"                           
-    "WC Recession Lat"                        -0.0046931    "mm/m"       "+In"                                  
+    "Wheel Travel Bump"                            0.206    "mm"         "Up"                                   
+    "Wheel Travel Rebound"                      -0.13113    "mm"         "Down"                                 
+    "Wheel Travel Total"                         0.33713    "mm"         "Up+Down"                              
+    "WC Recession Long"                         0.031242    "mm/m"       "+Backwards"                           
+    "WC Recession Lat"                        -0.0046997    "mm/m"       "+In"                                  
     "Spring Ratio"                               0.74065    "1"          "Spring Disp/WC Disp"                  
     "Damper Ratio"                               0.74065    "1"          "Damper Disp/WC Disp"                  
-    "Roll Steer"                                 0.23531    "deg"        "+/-2deg Roll, +Toe In"                
-    "Roll Camber"                                -1.6931    "deg"        "+/-2deg Roll, +Top Out"               
+    "Roll Steer"                                  0.2354    "deg"        "+/-2deg Roll, +Toe In"                
+    "Roll Camber"                                -1.6932    "deg"        "+/-2deg Roll, +Top Out"               
     "Roll Stiffness"                              1276.8    "N*m/deg"    "+/-2deg Roll, Wheel Center"           
     "Roll Stiffness Total"                        1255.7    "N*m/deg"    "+/-2deg Roll, Contact Patch"          
     "Max Rack Travel"                             55.103    "mm"         "Rack Travel at Max Steer"             
@@ -528,19 +528,19 @@ TSuspMetrics =
     "TCD Kerb to Kerb"                                 0    "m"          "To Outer Front Wheel"                 
     "TCD Wall to Wall"                                 0    "m"          "To Outer Front Body Corner"           
     "Max Rack Force"                              6.1758    "kN"         "From Applied Forces and Torques"      
-    "Toe/Align Torque (In)"                   5.6695e-17    "deg/kN"     "In Phase"                             
-    "Toe/Align Torque (Out)"                  2.4901e-15    "deg/kN"     "Out Phase"                            
-    "Toe/Lat Force (In)"                     -2.8362e-15    "deg/kN"     "In Phase"                             
-    "Toe/Lat Force (Out)"                     5.9951e-15    "deg/kN"     "Out Phase"                            
-    "Camber/Lat Force (In)"                  -7.9514e-15    "deg/kN"     "In Phase"                             
-    "Camber/Lat Force (Out)"                 -2.6505e-15    "deg/kN"     "Out Phase"                            
-    "Lat Compliance WCtr/Lat Force (In)"     -9.2519e-14    "mm/kN"      "In Phase"                             
-    "Lat Compliance WCtr/Lat Force (Out)"    -4.6259e-14    "mm/kN"      "Out Phase"                            
+    "Toe/Align Torque (In)"                  -1.4498e-14    "deg/kN"     "In Phase"                             
+    "Toe/Align Torque (Out)"                 -4.1183e-14    "deg/kN"     "Out Phase"                            
+    "Toe/Lat Force (In)"                      6.3528e-15    "deg/kN"     "In Phase"                             
+    "Toe/Lat Force (Out)"                     6.5628e-15    "deg/kN"     "Out Phase"                            
+    "Camber/Lat Force (In)"                  -1.0602e-14    "deg/kN"     "In Phase"                             
+    "Camber/Lat Force (Out)"                 -1.0602e-14    "deg/kN"     "Out Phase"                            
+    "Lat Compliance WCtr/Lat Force (In)"      9.2519e-14    "mm/kN"      "In Phase"                             
+    "Lat Compliance WCtr/Lat Force (Out)"     9.2519e-14    "mm/kN"      "Out Phase"                            
     "Lat Compliance CP/Lat Force (In)"        4.1633e-13    "mm/kN"      "In Phase"                             
-    "Lat Compliance CP/Lat Force (Out)"       4.1633e-13    "mm/kN"      "Out Phase"                            
-    "Long Compliance Steer Braking"          -1.1343e-15    "deg/kN"     "0:1kN, +Toe In"                       
-    "Long Compliance Steer Tracking"         -6.0065e-15    "deg/kN"     "-1:+1kN, +Toe In"                     
-    "WC Long Compliance"                      4.5386e-17    "mm/kN"      "0:-1kN"                               
+    "Lat Compliance CP/Lat Force (Out)"       4.6259e-13    "mm/kN"      "Out Phase"                            
+    "Long Compliance Steer Braking"          -8.0532e-15    "deg/kN"     "0:1kN, +Toe In"                       
+    "Long Compliance Steer Tracking"         -9.2525e-15    "deg/kN"     "-1:+1kN, +Toe In"                     
+    "WC Long Compliance"                     -4.9868e-17    "mm/kN"      "0:-1kN"                               
 
 </pre>
 <h2 id="17">Five Link, Shock to Lower Arm Rear</h2>
@@ -779,7 +779,7 @@ TSuspMetrics =
     "WC Long Compliance"                      2.0302e-17    "mm/kN"      "0:-1kN"                               
 
 </pre>
-<p class="footer">Copyright 2018-2024 The MathWorks, Inc.<br>
+<p class="footer">Copyright 2018-2026 The MathWorks, Inc.<br>
 <a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2024a</a>
 <br>
 </p>
@@ -794,7 +794,7 @@ TSuspMetrics =
 % aligning torque, lateral compliance, and longitudinal compliance tests
 % are performed and suspension metrics are extracted from the results.
 %
-% Copyright 2018-2024 The MathWorks, Inc.
+% Copyright 2018-2026 The MathWorks, Inc.
 
 %% Model
 %
