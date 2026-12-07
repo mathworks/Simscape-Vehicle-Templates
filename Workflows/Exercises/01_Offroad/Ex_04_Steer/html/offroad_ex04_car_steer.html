@@ -6,7 +6,7 @@
    <!--
 This HTML was auto-generated from MATLAB code.
 To make changes, update the MATLAB code and republish this document.
-      --><title>Nonlinear Suspension, Full Vehicle</title><meta name="generator" content="MATLAB 9.12"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2026-11-01"><meta name="DC.source" content="offroad_ex04_car_steer.m"><style type="text/css">
+      --><title>Nonlinear Suspension, Full Vehicle</title><meta name="generator" content="MATLAB 9.12"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2026-11-28"><meta name="DC.source" content="offroad_ex04_car_steer.m"><style type="text/css">
 html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
 
 html { min-height:100%; margin-bottom:1px; }
@@ -90,18 +90,6 @@ Control.Default.Steer.Gain.nRearAct.Value = 0;
 <span class="comment">% Alternate: Double-Lane Change</span>
 <span class="comment">%sm_car_config_maneuver(mdl,'Double Lane Change ISO3888');</span>
 </pre><h2 id="4">Step 4: Run simulation</h2><p>This can be done from Simulink or from the MATLAB command line.</p><pre class="codeinput">sim(mdl)
-</pre><pre class="codeoutput">============================================ 
-==                                        == 
-==      Copyright 1996-2013               == 
-==      TNO                               == 
-==      P.O. Box 756                      == 
-==      5700 AT Helmond                   == 
-==      The Netherlands                   == 
-==      www.delft-tyre.nl                 == 
-==                                        == 
-============================================ 
-DELFT-TYRE MF-Tyre/MF-Swift 6.2.0.2                
-============================================
 </pre><h2 id="5">Step 5: Explore simulation results: vehicle position, rear steering off</h2><p>Use the Simulink Data Inspector to plot the following quantities:</p><pre class="codeinput">sm_car_sim_res_plot(<span class="string">'pxVeh'</span>,<span class="string">'pyVeh'</span>)
 axis(gca,<span class="string">'equal'</span>)
 
