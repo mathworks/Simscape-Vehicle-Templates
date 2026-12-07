@@ -108,7 +108,7 @@ different designs. Select a double wishbone suspension variant and configure its
 upright, steering connections, and spring-damper arrangement. Check kinematic consistency over the intended 
 travel and use a suspension test rig to examine alignment and forces before integrating it into a vehicle.
 
-**Explore:** `testrig_quarter_car_doublewishbone.slx` and `testrig_quarter_car.slx`, see also [Double Wishbone Suspensions](Docs/suspension-modeling.md#double-wishbone-suspensions)
+**Explore:** `testrig_quarter_car_doublewishbone.slx` and `testrig_quarter_car.slx`, see also [Double Wishbone Suspensions](suspension-modeling.md#double-wishbone-suspensions)
 
 </details>
 
@@ -123,7 +123,7 @@ are looking for is not provided, you can use the suspension components to assemb
 designing. Define link hardpoints and constraints, connect the upright and spring-damper, 
 and check constraints throughout travel before integrating it into the vehicle.
 
-**Explore:** `testrig_quarter_car.slx`, see also [MacPherson Suspensions](Docs/suspension-modeling.md#macpherson-suspensions)
+**Explore:** `testrig_quarter_car.slx`, see also [MacPherson Suspensions](suspension-modeling.md#macpherson-suspensions)
 
 </details>
 
@@ -138,7 +138,7 @@ are looking for is not provided, you can use the suspension components to assemb
 designing. Define link hardpoints and constraints, connect the upright and spring-damper, 
 and check constraints throughout travel before integrating it into the vehicle.
 
-**Explore:** `testrig_quarter_car.slx`, see also [Suspension Modeling](Docs/suspension-modeling.md)
+**Explore:** `testrig_quarter_car.slx`, see also [Suspension Modeling](suspension-modeling.md)
 
 </details>
 
@@ -215,7 +215,7 @@ such as step steer, fishhook, and braking, as well as closed-loop maneuvers such
 maneuver. Select an open-loop or closed-loop maneuver, run the simulation, and inspect trajectory, steering, 
 and vehicle response. 
 
-**Explore:** See [Maneuvers](Docs/maneuvers.md) for a list of parameterized maneuvers.
+**Explore:** See [Maneuvers](maneuvers.md) for a list of parameterized maneuvers.
 
 </details>
 
