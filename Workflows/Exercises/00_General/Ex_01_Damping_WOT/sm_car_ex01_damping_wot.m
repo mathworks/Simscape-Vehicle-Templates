@@ -6,7 +6,7 @@
 % measurements to see the effect of this parameter value on vehicle
 % dynamics.
 %
-% Copyright 2018-2025 The MathWorks, Inc.
+% Copyright 2018-2026 The MathWorks, Inc.
 
 %% Step 1: Open Model
 % This can be done from the MATLAB UI, project shortcut, or MATLAB Command
@@ -35,6 +35,7 @@ set(gca,'XLim', [0 30])
 
 %% Step 4: Run simulation with nominal damping
 % This can be done from Simulink or from the MATLAB command line.
+close(h1_sm_car_maneuver)
 sim(mdl)
 
 %% Step 5: Explore simulation results in Simulink Data Inspector

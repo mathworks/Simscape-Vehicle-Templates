@@ -9,7 +9,7 @@ To make changes, update the MATLAB code and republish this document.
 <title>Tuning Suspension Hardpoints to Minimize Required Rack Force</title>
 <meta name="generator" content="MATLAB 25.1">
 <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
-<meta name="DC.date" content="2026-07-03">
+<meta name="DC.date" content="2026-11-30">
 <meta name="DC.source" content="sm_car_sweep_optim_strfrc_test.m">
 <style type="text/css">
 html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
@@ -118,9 +118,9 @@ sm_car_config_variants(mdl);
 <img vspace="5" hspace="5" src="sm_car_sweep_optim_strfrc_test_01.png" alt=""> <h2 id="2">Suspension Model</h2>
 <p>This is the structure of the suspension. The entire suspension is parameterized based on hardpoints. Those hardpoints are defined based on [x y z] locations relative to a common reference point. In the default set of data provided, that reference point is on the ground at the point midway between where the left and right tires touch the ground.</p>
 <p>
-<a href="matlab:open_system('testrig_quarter_car');open_system('testrig_quarter_car/Linkage/MacPherson','force');">Open Subsystem</a>
+<a href="matlab:open_system('testrig_quarter_car');open_system('testrig_quarter_car/Linkage/Maca%20Aupr','force');">Open Subsystem</a>
 </p>
-<pre class="codeinput">open_system(<span class="string">'sm_car/Vehicle/Vehicle/Chassis/SuspA1/Linkage/Linkage L/MacPherson'</span>,<span class="string">'force'</span>);
+<pre class="codeinput">open_system(<span class="string">'sm_car/Vehicle/Vehicle/Chassis/SuspA1/Linkage/Linkage L/Maca Aupr'</span>,<span class="string">'force'</span>);
 </pre>
 <img vspace="5" hspace="5" src="sm_car_sweep_optim_strfrc_test_02.png" alt=""> <h2 id="3">Define Sets of Values for Parameter Sweep</h2>
 <p>The portion of the design space that will be tested is defined by selecting hardpoint coordinates and a set of values for that coordinate. In this example, we vary the z-coordinate for both ends of the track rod in the steering system. MATLAB will test each combination of values for the two points and plot the result. Any number of coordinates can be used for the sweep, we limited it to two in the example so that we could plot the results as a surface.</p>
@@ -161,22 +161,22 @@ sim(mdl)
 EndInitTransient = 0.5; <span class="comment">% End of initial transient (sec)</span>
 CarMetricsSet = sm_car_sweep_plot_runs_strfrc(simInput,simOut,<span class="string">'fRack'</span>,EndInitTransient);
 </pre>
-<pre class="codeoutput">[03-Jul-2026 07:07:15] Running simulations...
-[03-Jul-2026 07:07:52] Completed 1 of 15 simulation runs
-[03-Jul-2026 07:08:16] Completed 2 of 15 simulation runs
-[03-Jul-2026 07:08:42] Completed 3 of 15 simulation runs
-[03-Jul-2026 07:09:05] Completed 4 of 15 simulation runs
-[03-Jul-2026 07:09:27] Completed 5 of 15 simulation runs
-[03-Jul-2026 07:09:51] Completed 6 of 15 simulation runs
-[03-Jul-2026 07:10:15] Completed 7 of 15 simulation runs
-[03-Jul-2026 07:10:37] Completed 8 of 15 simulation runs
-[03-Jul-2026 07:11:00] Completed 9 of 15 simulation runs
-[03-Jul-2026 07:11:25] Completed 10 of 15 simulation runs
-[03-Jul-2026 07:11:47] Completed 11 of 15 simulation runs
-[03-Jul-2026 07:12:08] Completed 12 of 15 simulation runs
-[03-Jul-2026 07:12:37] Completed 13 of 15 simulation runs
-[03-Jul-2026 07:13:01] Completed 14 of 15 simulation runs
-[03-Jul-2026 07:13:24] Completed 15 of 15 simulation runs
+<pre class="codeoutput">[30-Nov-2026 04:36:57] Running simulations...
+[30-Nov-2026 04:37:36] Completed 1 of 15 simulation runs
+[30-Nov-2026 04:37:59] Completed 2 of 15 simulation runs
+[30-Nov-2026 04:38:27] Completed 3 of 15 simulation runs
+[30-Nov-2026 04:38:51] Completed 4 of 15 simulation runs
+[30-Nov-2026 04:39:13] Completed 5 of 15 simulation runs
+[30-Nov-2026 04:39:37] Completed 6 of 15 simulation runs
+[30-Nov-2026 04:40:02] Completed 7 of 15 simulation runs
+[30-Nov-2026 04:40:23] Completed 8 of 15 simulation runs
+[30-Nov-2026 04:40:46] Completed 9 of 15 simulation runs
+[30-Nov-2026 04:41:10] Completed 10 of 15 simulation runs
+[30-Nov-2026 04:41:33] Completed 11 of 15 simulation runs
+[30-Nov-2026 04:41:54] Completed 12 of 15 simulation runs
+[30-Nov-2026 04:42:21] Completed 13 of 15 simulation runs
+[30-Nov-2026 04:42:44] Completed 14 of 15 simulation runs
+[30-Nov-2026 04:43:09] Completed 15 of 15 simulation runs
 </pre>
 <img vspace="5" hspace="5" src="sm_car_sweep_optim_strfrc_test_03.png" alt=""> <img vspace="5" hspace="5" src="sm_car_sweep_optim_strfrc_test_04.png" alt=""> <h2 id="5">Display and Plot Performance Metrics Obtained from Sweep</h2>
 <p>The parameter values tested and performance metric are shown in a table. For tests with two performance metrics, a surface plot is shown. The surface plot shows how the performance metric varies as the parameter values are modified.</p>
@@ -213,21 +213,21 @@ SweepTableMxRFrc =
     par_A1TrackRodIn3    par_A1TrackRodOut3    Max_Rack_Force    Max_Rack_ForceUnits
     _________________    __________________    ______________    ___________________
 
-           0.2                  0.19               5241.2                "N"        
-           0.2                  0.23               3796.7                "N"        
-           0.2                  0.27               2624.1                "N"        
-          0.22                  0.19               5640.6                "N"        
-          0.22                  0.23               4165.9                "N"        
-          0.22                  0.27                 3027                "N"        
-          0.24                  0.19               6037.2                "N"        
-          0.24                  0.23               4573.2                "N"        
-          0.24                  0.27               3338.7                "N"        
-          0.26                  0.19               6396.5                "N"        
-          0.26                  0.23               5003.4                "N"        
-          0.26                  0.27               3643.9                "N"        
-          0.28                  0.19               6495.1                "N"        
-          0.28                  0.23               5433.6                "N"        
-          0.28                  0.27               4040.1                "N"        
+           0.2                  0.19               5242.2                "N"        
+           0.2                  0.23               3797.8                "N"        
+           0.2                  0.27                 2644                "N"        
+          0.22                  0.19               5640.2                "N"        
+          0.22                  0.23               4164.8                "N"        
+          0.22                  0.27               3027.8                "N"        
+          0.24                  0.19               6036.5                "N"        
+          0.24                  0.23               4572.8                "N"        
+          0.24                  0.27               3346.1                "N"        
+          0.26                  0.19               6393.4                "N"        
+          0.26                  0.23               5002.8                "N"        
+          0.26                  0.27               3641.4                "N"        
+          0.28                  0.19               6484.3                "N"        
+          0.28                  0.23               5434.5                "N"        
+          0.28                  0.27               4041.9                "N"        
 
 </pre>
 <img vspace="5" hspace="5" src="sm_car_sweep_optim_strfrc_test_05.png" alt=""> <h2 id="6">Optimize Selected Hardpoints to Achieve Target Performance Metrics</h2>
@@ -249,28 +249,28 @@ ans =
          Names          Values    Units           Description        
     ________________    ______    _____    __________________________
 
-    "Max Rack Force"    4573.2     "N"     "Max Rack Actuation Force"
+    "Max Rack Force"    4572.8     "N"     "Max Rack Actuation Force"
 
 
 
 Iter     Func-count       f(x)      MeshSize     Method
-    0           1        4573.18          0.04      
-    1           5        4220.74          0.08     Successful Poll
-    2           9        3573.31          0.16     Successful Poll
-    3          12        2944.37          0.32     Successful Poll
-    4          12        2944.37          0.08     Refine Mesh
-    5          14        2944.37          0.02     Refine Mesh
-    6          17        2774.81          0.04     Successful Poll
-    7          19        2774.81          0.01     Refine Mesh
-    8          22        2728.39          0.02     Successful Poll
-    9          24        2728.39         0.005     Refine Mesh
-   10          27        2671.48          0.01     Successful Poll
-   11          29        2671.48        0.0025     Refine Mesh
-   12          32        2641.57         0.005     Successful Poll
-   13          33        2641.57       0.00125     Refine Mesh
-   14          35        2641.57     0.0003125     Refine Mesh
+    0           1        4572.79          0.04      
+    1           5         4218.5          0.08     Successful Poll
+    2           9        3571.36          0.16     Successful Poll
+    3          12        2942.62          0.32     Successful Poll
+    4          12        2942.62          0.08     Refine Mesh
+    5          14        2942.62          0.02     Refine Mesh
+    6          17        2788.39          0.04     Successful Poll
+    7          19        2788.39          0.01     Refine Mesh
+    8          22        2712.84          0.02     Successful Poll
+    9          24        2712.84         0.005     Refine Mesh
+   10          27        2658.19          0.01     Successful Poll
+   11          29        2658.19        0.0025     Refine Mesh
+   12          32        2638.46         0.005     Successful Poll
+   13          33        2638.46       0.00125     Refine Mesh
+   14          35        2638.46     0.0003125     Refine Mesh
 patternsearch stopped because the mesh size was less than options.MeshTolerance.
-Elapsed time for optimization = 857.0676
+Elapsed time for optimization = 881.6458
  
 Metrics with Optimized Set of Parameter Values
 
@@ -281,7 +281,7 @@ CarMetricsSummary =
          Names          StartValue    FinalValues    tgtValue    Units           Description        
     ________________    __________    ___________    ________    _____    __________________________
 
-    "Max Rack Force"      4573.2        2641.6          0         "N"     "Max Rack Actuation Force"
+    "Max Rack Force"      4572.8        2638.5          0         "N"     "Max Rack Actuation Force"
 
 
 paramSummary =
@@ -358,9 +358,9 @@ sm_car_config_variants(mdl);
 % set of data provided, that reference point is on the ground at the
 % point midway between where the left and right tires touch the ground.
 %
-% <matlab:open_system('testrig_quarter_car');open_system('testrig_quarter_car/Linkage/MacPherson','force'); Open Subsystem>
+% <matlab:open_system('testrig_quarter_car');open_system('testrig_quarter_car/Linkage/Maca%20Aupr','force'); Open Subsystem>
 
-open_system('sm_car/Vehicle/Vehicle/Chassis/SuspA1/Linkage/Linkage L/MacPherson','force');
+open_system('sm_car/Vehicle/Vehicle/Chassis/SuspA1/Linkage/Linkage L/Maca Aupr','force');
 
 %% Define Sets of Values for Parameter Sweep
 %

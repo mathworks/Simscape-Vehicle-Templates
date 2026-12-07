@@ -1,7 +1,7 @@
 function sm_car_assemble_presets_DelftTyre
 % Script to generate Vehicle data structures for various configurations
 % Uses primarily Delft Tyre 6.2.0.2
-% Copyright 2019-2024 The MathWorks, Inc.
+% Copyright 2019-2026 The MathWorks, Inc.
 
 %% Change to directory for vehicle data
 cd(fileparts(which(mfilename)));
@@ -88,7 +88,7 @@ for TDi = 1:length(Tire_Dyn_Set)
         
         % For Constraint variant, only overwrite class.Value
         if(strcmpi(SuspF_Set{SFi},'5CS2LAF'))
-            Vehicle.Chassis.SuspF.Linkage.class.Value = 'FiveLinkConstraintShockFront';
+            Vehicle.Chassis.SuspF.Linkage.class.Value = 'L5SlinkfAlinkfCN';
         end
 
         % Assemble configuration description in string
@@ -351,12 +351,12 @@ Vehicle.Chassis.Body = VDatabase.Body.Sedan_Hamba;
 Vehicle.Chassis.Body.BodyGeometry = VDatabase.BodyGeometry.CAD_Sedan_Hamba;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Sedan_Hamba_0111;
 
-Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DoubleWishbone_Sedan_Hamba_f;
+Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DwSarmAarm_Sedan_Hamba_f;
 Vehicle.Chassis.SuspF.AntiRollBar = VDatabase.AntiRollBar.Droplink_Sedan_Hamba_f;
 Vehicle.Chassis.SuspF.Steer = VDatabase.Steer.RackWheel_Sedan_Hamba_f;
 Vehicle.Chassis.SuspF.Steer.DriverHuman = VDatabase.DriverHuman.Sedan_Hamba;
 
-Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DoubleWishboneA_Sedan_Hamba_r;
+Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Sedan_Hamba_r;
 Vehicle.Chassis.SuspR.AntiRollBar = VDatabase.AntiRollBar.Droplink_Sedan_Hamba_r;
 
 Vehicle.Chassis.Spring.Front = VDatabase.Spring.Linear_Sedan_Hamba_f;
@@ -390,12 +390,12 @@ Vehicle.Chassis.Body = VDatabase.Body.Sedan_Hamba;
 Vehicle.Chassis.Body.BodyGeometry = VDatabase.BodyGeometry.CAD_Sedan_Hamba;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Sedan_Hamba_0111;
 
-Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DoubleWishbone_Sedan_Hamba_f;
+Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DwSarmAarm_Sedan_Hamba_f;
 Vehicle.Chassis.SuspF.AntiRollBar = VDatabase.AntiRollBar.Droplink_Sedan_Hamba_f;
 Vehicle.Chassis.SuspF.Steer = VDatabase.Steer.RackWheel_Sedan_Hamba_f;
 Vehicle.Chassis.SuspF.Steer.DriverHuman = VDatabase.DriverHuman.Sedan_Hamba;
 
-Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DoubleWishboneA_Sedan_Hamba_r;
+Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Sedan_Hamba_r;
 Vehicle.Chassis.SuspR.AntiRollBar = VDatabase.AntiRollBar.Droplink_Sedan_Hamba_r;
 
 Vehicle.Chassis.Spring.Front = VDatabase.Spring.Linear_Sedan_Hamba_f;
@@ -429,12 +429,12 @@ Vehicle.Chassis.Body = VDatabase.Body.Sedan_Hamba;
 Vehicle.Chassis.Body.BodyGeometry = VDatabase.BodyGeometry.CAD_Sedan_Hamba;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Sedan_Hamba_0111;
 
-Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DoubleWishbone_Sedan_Hamba_f;
+Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DwSarmAarm_Sedan_Hamba_f;
 Vehicle.Chassis.SuspF.AntiRollBar = VDatabase.AntiRollBar.Droplink_Sedan_Hamba_f;
 Vehicle.Chassis.SuspF.Steer = VDatabase.Steer.RackWheel_Sedan_Hamba_f;
 Vehicle.Chassis.SuspF.Steer.DriverHuman = VDatabase.DriverHuman.Sedan_Hamba;
 
-Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DoubleWishboneA_Sedan_Hamba_r;
+Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Sedan_Hamba_r;
 Vehicle.Chassis.SuspR.AntiRollBar = VDatabase.AntiRollBar.Droplink_Sedan_Hamba_r;
 
 Vehicle.Chassis.Spring.Front = VDatabase.Spring.Linear_Sedan_Hamba_f;
@@ -472,12 +472,12 @@ Vehicle.Chassis.Body = VDatabase.Body.Sedan_Hamba;
 Vehicle.Chassis.Body.BodyGeometry = VDatabase.BodyGeometry.CAD_Sedan_Hamba;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Sedan_Hamba_0111;
 
-Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DoubleWishbone_Sedan_Hamba_f;
+Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DwSarmAarm_Sedan_Hamba_f;
 Vehicle.Chassis.SuspF.AntiRollBar = VDatabase.AntiRollBar.Droplink_Sedan_Hamba_f;
 Vehicle.Chassis.SuspF.Steer = VDatabase.Steer.RackWheel_Sedan_Hamba_f;
 Vehicle.Chassis.SuspF.Steer.DriverHuman = VDatabase.DriverHuman.Sedan_Hamba;
 
-Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DoubleWishboneA_Sedan_Hamba_r;
+Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Sedan_Hamba_r;
 Vehicle.Chassis.SuspR.AntiRollBar = VDatabase.AntiRollBar.Droplink_Sedan_Hamba_r;
 
 Vehicle.Chassis.Spring.Front = VDatabase.Spring.Linear_Sedan_Hamba_f;
@@ -516,12 +516,12 @@ Vehicle.Chassis.Body.BodyGeometry = VDatabase.BodyGeometry.CAD_Bus_Makhulu;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Bus_Makhulu_1111;
 Vehicle.Chassis.Aero = VDatabase.Aero.Bus_Makhulu;
 
-Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DoubleWishbone_Bus_Makhulu_f;
+Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DwSarmAarm_Bus_Makhulu_f;
 Vehicle.Chassis.SuspF.AntiRollBar = VDatabase.AntiRollBar.Droplink_Bus_Makhulu_f;
 Vehicle.Chassis.SuspF.Steer = VDatabase.Steer.RackWheel_Bus_Makhulu_f;
 Vehicle.Chassis.SuspF.Steer.DriverHuman = VDatabase.DriverHuman.Bus_Makhulu;
 
-Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DoubleWishboneA_Bus_Makhulu_r;
+Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Bus_Makhulu_r;
 Vehicle.Chassis.SuspR.AntiRollBar = VDatabase.AntiRollBar.Droplink_Bus_Makhulu_r;
 
 Vehicle.Chassis.Spring.Front = VDatabase.Spring.Linear_Bus_Makhulu_f;
@@ -559,12 +559,12 @@ Vehicle.Chassis.Body.BodyGeometry = VDatabase.BodyGeometry.CAD_Bus_Makhulu;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Bus_Makhulu_1111;
 Vehicle.Chassis.Aero = VDatabase.Aero.Bus_Makhulu;
 
-Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DoubleWishbone_Bus_Makhulu_f;
+Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DwSarmAarm_Bus_Makhulu_f;
 Vehicle.Chassis.SuspF.AntiRollBar = VDatabase.AntiRollBar.Droplink_Bus_Makhulu_f;
 Vehicle.Chassis.SuspF.Steer = VDatabase.Steer.RackWheel_Bus_Makhulu_f;
 Vehicle.Chassis.SuspF.Steer.DriverHuman = VDatabase.DriverHuman.Bus_Makhulu;
 
-Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DoubleWishboneA_Bus_Makhulu_r;
+Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Bus_Makhulu_r;
 Vehicle.Chassis.SuspR.AntiRollBar = VDatabase.AntiRollBar.Droplink_Bus_Makhulu_r;
 
 Vehicle.Chassis.Spring.Front = VDatabase.Spring.Linear_Bus_Makhulu_f;
@@ -599,12 +599,12 @@ Vehicle.Chassis.Body.BodyGeometry = VDatabase.BodyGeometry.CAD_Bus_Makhulu;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Bus_Makhulu_1111;
 Vehicle.Chassis.Aero = VDatabase.Aero.Bus_Makhulu;
 
-Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DoubleWishbone_Bus_Makhulu_f;
+Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DwSarmAarm_Bus_Makhulu_f;
 Vehicle.Chassis.SuspF.AntiRollBar = VDatabase.AntiRollBar.Droplink_Bus_Makhulu_f;
 Vehicle.Chassis.SuspF.Steer = VDatabase.Steer.RackWheel_Bus_Makhulu_f;
 Vehicle.Chassis.SuspF.Steer.DriverHuman = VDatabase.DriverHuman.Bus_Makhulu;
 
-Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DoubleWishboneA_Bus_Makhulu_r;
+Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Bus_Makhulu_r;
 Vehicle.Chassis.SuspR.AntiRollBar = VDatabase.AntiRollBar.Droplink_Bus_Makhulu_r;
 
 Vehicle.Chassis.Spring.Front = VDatabase.Spring.Linear_Bus_Makhulu_f;
@@ -646,12 +646,12 @@ Vehicle.Chassis.Body.BodyGeometry = VDatabase.BodyGeometry.CAD_Bus_Makhulu;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Bus_Makhulu_1111;
 Vehicle.Chassis.Aero = VDatabase.Aero.Bus_Makhulu;
 
-Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DoubleWishbone_Bus_Makhulu_f;
+Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DwSarmAarm_Bus_Makhulu_f;
 Vehicle.Chassis.SuspF.AntiRollBar = VDatabase.AntiRollBar.Droplink_Bus_Makhulu_f;
 Vehicle.Chassis.SuspF.Steer = VDatabase.Steer.RackWheel_Bus_Makhulu_f;
 Vehicle.Chassis.SuspF.Steer.DriverHuman = VDatabase.DriverHuman.Bus_Makhulu;
 
-Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DoubleWishboneA_Bus_Makhulu_r;
+Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Bus_Makhulu_r;
 Vehicle.Chassis.SuspR.AntiRollBar = VDatabase.AntiRollBar.Droplink_Bus_Makhulu_r;
 
 Vehicle.Chassis.Spring.Front = VDatabase.Spring.Linear_Bus_Makhulu_f;
@@ -692,12 +692,12 @@ Vehicle.Chassis.Body = VDatabase.Body.Sedan_Hamba;
 Vehicle.Chassis.Body.BodyGeometry = VDatabase.BodyGeometry.Sedan_Scalable;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Sedan_Hamba_0111;
 
-Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DoubleWishbone_Sedan_Hamba_f;
+Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DwSarmAarm_Sedan_Hamba_f;
 Vehicle.Chassis.SuspF.AntiRollBar = VDatabase.AntiRollBar.Droplink_Sedan_Hamba_f;
 Vehicle.Chassis.SuspF.Steer = VDatabase.Steer.RackWheel_Sedan_Hamba_f;
 Vehicle.Chassis.SuspF.Steer.DriverHuman = VDatabase.DriverHuman.Sedan_Hamba;
 
-Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DoubleWishboneA_Sedan_Hamba_r;
+Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Sedan_Hamba_r;
 Vehicle.Chassis.SuspR.AntiRollBar = VDatabase.AntiRollBar.Droplink_Sedan_Hamba_r;
 
 Vehicle.Chassis.Spring.Front = VDatabase.Spring.Linear_Sedan_Hamba_f;
@@ -731,12 +731,12 @@ Vehicle.Chassis.Body = VDatabase.Body.Sedan_Hamba;
 Vehicle.Chassis.Body.BodyGeometry = VDatabase.BodyGeometry.CAD_Sedan_Hamba;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Sedan_Hamba_0111;
 
-Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DoubleWishbone_Sedan_Hamba_f;
+Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DwSarmAarm_Sedan_Hamba_f;
 Vehicle.Chassis.SuspF.AntiRollBar = VDatabase.AntiRollBar.Droplink_Sedan_Hamba_f;
 Vehicle.Chassis.SuspF.Steer = VDatabase.Steer.RackWheel_Sedan_Hamba_f;
 Vehicle.Chassis.SuspF.Steer.DriverHuman = VDatabase.DriverHuman.Sedan_Hamba;
 
-Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DoubleWishboneA_Sedan_Hamba_r;
+Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Sedan_Hamba_r;
 Vehicle.Chassis.SuspR.AntiRollBar = VDatabase.AntiRollBar.Droplink_Sedan_Hamba_r;
 
 Vehicle.Chassis.Spring.Front = VDatabase.Spring.Linear_Sedan_Hamba_f;
@@ -771,12 +771,12 @@ Vehicle.Chassis.Body.BodyGeometry = VDatabase.BodyGeometry.CAD_Bus_Makhulu;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.None;
 Vehicle.Chassis.Aero = VDatabase.Aero.Bus_Makhulu;
 
-Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DoubleWishbone_Bus_Makhulu_f;
+Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DwSarmAarm_Bus_Makhulu_f;
 Vehicle.Chassis.SuspF.AntiRollBar = VDatabase.AntiRollBar.Droplink_Bus_Makhulu_f;
 Vehicle.Chassis.SuspF.Steer = VDatabase.Steer.RackWheel_Bus_Makhulu_f;
 Vehicle.Chassis.SuspF.Steer.DriverHuman = VDatabase.DriverHuman.Bus_Makhulu;
 
-Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DoubleWishboneA_Bus_Makhulu_r;
+Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Bus_Makhulu_r;
 Vehicle.Chassis.SuspR.AntiRollBar = VDatabase.AntiRollBar.Droplink_Bus_Makhulu_r;
 
 Vehicle.Chassis.Spring.Front = VDatabase.Spring.Linear_Bus_Makhulu_f;
@@ -933,12 +933,12 @@ Vehicle.Chassis.Body.BodyGeometry = VDatabase.BodyGeometry.CAD_Bus_Makhulu;
 Vehicle.Chassis.Body.Passenger = VDatabase.Passenger.Bus_Makhulu_1111;
 Vehicle.Chassis.Aero = VDatabase.Aero.Bus_Makhulu;
 
-Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DoubleWishbone_Bus_Makhulu_f;
+Vehicle.Chassis.SuspF.Linkage = VDatabase.Linkage.DwSarmAarm_Bus_Makhulu_f;
 Vehicle.Chassis.SuspF.AntiRollBar = VDatabase.AntiRollBar.Droplink_Bus_Makhulu_f;
 Vehicle.Chassis.SuspF.Steer = VDatabase.Steer.RackWheel_Bus_Makhulu_f;
 Vehicle.Chassis.SuspF.Steer.DriverHuman = VDatabase.DriverHuman.Bus_Makhulu;
 
-Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DoubleWishboneA_Bus_Makhulu_r;
+Vehicle.Chassis.SuspR.Linkage = VDatabase.Linkage.DwSarmAarmNSC_Bus_Makhulu_r;
 Vehicle.Chassis.SuspR.AntiRollBar = VDatabase.AntiRollBar.Droplink_Bus_Makhulu_r;
 
 Vehicle.Chassis.Spring.Front = VDatabase.Spring.Linear_Bus_Makhulu_f;

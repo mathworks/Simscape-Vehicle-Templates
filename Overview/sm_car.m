@@ -7,7 +7,7 @@
 % MathWorks products. A modular library of components gives users a great
 % starting point for creating custom vehicle models.
 %
-% Copyright 2018-2025 The MathWorks, Inc.
+% Copyright 2018-2026 The MathWorks, Inc.
 
 
 %% Model
@@ -62,10 +62,10 @@ open_system('sm_car/Vehicle/Vehicle/Chassis/SuspA1/Linkage/Linkage L','force')
 
 %% Suspension, Double Wishbone Subsystem
 %
-% <matlab:open_system('sm_car');open_system('sm_car/Vehicle/Vehicle/Chassis/SuspA1/Linkage/Linkage%20L/DoubleWishbone','force'); Open Subsystem>
+% <matlab:open_system('sm_car');open_system('sm_car/Vehicle/Vehicle/Chassis/SuspA1/Linkage/Linkage%20L/Dw%20Sarm%20Aarm','force'); Open Subsystem>
 
-set_param('sm_car/Vehicle/Vehicle/Chassis/SuspA1/Linkage/Linkage L/DoubleWishbone','LinkStatus','none')
-open_system('sm_car/Vehicle/Vehicle/Chassis/SuspA1/Linkage/Linkage L/DoubleWishbone','force')
+set_param('sm_car/Vehicle/Vehicle/Chassis/SuspA1/Linkage/Linkage L/Dw Sarm Aarm','LinkStatus','none')
+open_system('sm_car/Vehicle/Vehicle/Chassis/SuspA1/Linkage/Linkage L/Dw Sarm Aarm','force')
 
 %% Steer Subsystem
 %

@@ -9,7 +9,7 @@ set_param([mdlname '/Axle/Visuals'],'popup_vis_point','Off');
 
 %% Load sample hps and configure KnC tests
 sm_car_load_vehicle_data('none','218');
-SuspField = 'MacPherson';
+SuspField = 'Maca_Aupr';
 ManeuverForLUT  = sm_car_maneuverdata_knc(0.100,-0.100,0.01,1.0,0.10,500,1200,1200,1200,1200,-0.3);
 ManeuverForTest = sm_car_maneuverdata_knc(0.095,-0.095,0.01,0.05,0.03,500,1200,1200,1200,1200,-0.3);
 

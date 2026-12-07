@@ -1,12 +1,17 @@
-
-<!DOCTYPE html
-  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html><head>
-      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-   <!--
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
 This HTML was auto-generated from MATLAB code.
 To make changes, update the MATLAB code and republish this document.
-      --><title>Generate Lookup Table Data from Multi-Link Suspension</title><meta name="generator" content="MATLAB 9.12"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2026-03-25"><meta name="DC.source" content="sm_car_test_gen_data_lut_susp.m"><style type="text/css">
+      -->
+<title>Generate Lookup Table Data from Multi-Link Suspension</title>
+<meta name="generator" content="MATLAB 25.1">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2026-12-01">
+<meta name="DC.source" content="sm_car_test_gen_data_lut_susp.m">
+<style type="text/css">
 html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
 
 html { min-height:100%; margin-bottom:1px; }
@@ -67,7 +72,89 @@ table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px soli
 
 
 
-  </style></head><body><div class="content"><h1>Generate Lookup Table Data from Multi-Link Suspension</h1><!--introduction--><p>Using kinematic and compliance tests, we can generate the data necessary to replicate the kinematic and compliant behavior of a multi-link suspension.  The script below shows how to exercise a multi-link suspension and process the simulation results to get the data required to parameterize a lookup-table based kinematic joint.</p><p>Copyright 2026 The MathWorks, Inc</p><!--/introduction--><h2>Contents</h2><div><ul><li><a href="#1">Open models and load vehicle data</a></li><li><a href="#2">1. Get motion ratio for damper, spring force (KnC Test)</a></li><li><a href="#4">2. Get damping force for verification (KnC Test)</a></li><li><a href="#5">3. Get anti-roll bar force for lookup tables (KnC Test)</a></li><li><a href="#6">4. Get toe, camber, long. def., lat def. for lookup tables (Jounce &amp; Steer Sweep)</a></li><li><a href="#7">5. Load generated data into Vehicle dataset</a></li><li><a href="#8">6. Get damping force from LUT suspension for verification (KnC test)</a></li><li><a href="#9">7. Get spring force from LUT suspension for verification (KnC test)</a></li><li><a href="#11">8. Test LUT suspension on front axle of full vehicle</a></li><li><a href="#12">9. Test multi-link suspension on front axle of full vehicle</a></li><li><a href="#13">10. Compare results of full vehicle test</a></li></ul></div><h2 id="1">Open models and load vehicle data</h2><img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_01.png" alt=""> <img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_02.png" alt=""> <h2 id="2">1. Get motion ratio for damper, spring force (KnC Test)</h2><p>In this step, we run a standard KnC test and extract the results from the jounce-rebound sequence to get the motion ratio for the damper.  The motion ratio for the damper is (speed of shock compression/vertical speed of wheel center). The damper is turned off so that the force of the spring is easier to measure.</p><img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_03.png" alt=""> <h2 id="4">2. Get damping force for verification (KnC Test)</h2><p>In this step, we run a standard KnC test and extract the results from the jounce-rebound sequence to get the force from the damper. We do not include this in the final set of parameters for the lookup table suspension, we use this to confirm that the damping in the lookup table suspension is comparable to the original suspension model.</p><img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_04.png" alt=""> <h2 id="5">3. Get anti-roll bar force for lookup tables (KnC Test)</h2><p>In this step, we run a standard KnC test and extract the results from the roll sequence to get the force only from the anti roll bar. For this test we turn off the spring and damper so that the only force the testrig has to overcome is due to the anti-roll bar.</p><img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_05.png" alt=""> <h2 id="6">4. Get toe, camber, long. def., lat def. for lookup tables (Jounce &amp; Steer Sweep)</h2><p>In this step, we run a sweep over the entire motion envelope of the wheel so we can create the kinematic tables for the suspension motion. The wheel starts steered all the way to the left and moved all the way down. The following sequence is repeated until the entire steering range is covered:</p><div><ol><li>Move all the way up</li><li>Increase steering slightly</li><li>Move all the way down</li><li>Increase steering slightly</li></ol></div><img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_06.png" alt=""> <h2 id="7">5. Load generated data into Vehicle dataset</h2><p>In this step, we load the generated lookup tables into the Vehicle data structure so we can test them on a full vehicle.  The plots below show the lookup tables.</p><img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_07.png" alt=""> <h2 id="8">6. Get damping force from LUT suspension for verification (KnC test)</h2><p>In this step, we test the lookup table suspension with a standard KnC test to obtain the force from the damper.  This is obtained to confirm that the lookup table suspension model captures the damping force consistently with the multibody suspension model.</p><img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_08.png" alt=""> <h2 id="9">7. Get spring force from LUT suspension for verification (KnC test)</h2><p>In this step, we test the lookup table suspension with a standard KnC test to obtain the force from the spring.  This is obtained to confirm that the lookup table suspension model captures the spring force consistently with the multibody suspension model.</p><img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_09.png" alt=""> <h2 id="11">8. Test LUT suspension on front axle of full vehicle</h2><p>In this step, we test the lookup table suspension in a full vehicle maneuver. Vehicle settings are adjusted to focus the comparison on the front suspension (lookup table vs. multi-link suspension).</p><img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_10.png" alt=""> <h2 id="12">9. Test multi-link suspension on front axle of full vehicle</h2><p>In this step, we test the multi-link suspension in a full vehicle maneuver. Vehicle settings are adjusted to focus the comparison on the front suspension (lookup table vs. multi-link suspension).</p><img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_11.png" alt=""> <h2 id="13">10. Compare results of full vehicle test</h2><p>In this step, we create plots to see how the suspensions compare.</p><img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_12.png" alt=""> <img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_13.png" alt=""> <img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_14.png" alt=""> <img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_15.png" alt=""> <img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_16.png" alt=""> <img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_17.png" alt=""> <img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_18.png" alt=""> <img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_19.png" alt=""> <p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2022a</a><br></p></div><!--
+  </style>
+</head>
+<body>
+<div class="content">
+<h1>Generate Lookup Table Data from Multi-Link Suspension</h1>
+<!--introduction-->
+<p>Using kinematic and compliance tests, we can generate the data necessary to replicate the kinematic and compliant behavior of a multi-link suspension. The script below shows how to exercise a multi-link suspension and process the simulation results to get the data required to parameterize a lookup-table based kinematic joint.</p>
+<p>Copyright 2026 The MathWorks, Inc</p>
+<!--/introduction-->
+<h2>Contents</h2>
+<div>
+<ul>
+<li>
+<a href="#1">Open models and load vehicle data</a>
+</li>
+<li>
+<a href="#2">1. Get motion ratio for damper, spring force (KnC Test)</a>
+</li>
+<li>
+<a href="#4">2. Get damping force for verification (KnC Test)</a>
+</li>
+<li>
+<a href="#5">3. Get anti-roll bar force for lookup tables (KnC Test)</a>
+</li>
+<li>
+<a href="#6">4. Get toe, camber, long. def., lat def. for lookup tables (Jounce &amp; Steer Sweep)</a>
+</li>
+<li>
+<a href="#7">5. Load generated data into Vehicle dataset</a>
+</li>
+<li>
+<a href="#8">6. Get damping force from LUT suspension for verification (KnC test)</a>
+</li>
+<li>
+<a href="#9">7. Get spring force from LUT suspension for verification (KnC test)</a>
+</li>
+<li>
+<a href="#11">8. Test LUT suspension on front axle of full vehicle</a>
+</li>
+<li>
+<a href="#12">9. Test multi-link suspension on front axle of full vehicle</a>
+</li>
+<li>
+<a href="#13">10. Compare results of full vehicle test</a>
+</li>
+</ul>
+</div>
+<h2 id="1">Open models and load vehicle data</h2>
+<img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_01.png" alt=""> <img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_02.png" alt=""> <h2 id="2">1. Get motion ratio for damper, spring force (KnC Test)</h2>
+<p>In this step, we run a standard KnC test and extract the results from the jounce-rebound sequence to get the motion ratio for the damper. The motion ratio for the damper is (speed of shock compression/vertical speed of wheel center). The damper is turned off so that the force of the spring is easier to measure.</p>
+<img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_03.png" alt=""> <h2 id="4">2. Get damping force for verification (KnC Test)</h2>
+<p>In this step, we run a standard KnC test and extract the results from the jounce-rebound sequence to get the force from the damper. We do not include this in the final set of parameters for the lookup table suspension, we use this to confirm that the damping in the lookup table suspension is comparable to the original suspension model.</p>
+<img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_04.png" alt=""> <h2 id="5">3. Get anti-roll bar force for lookup tables (KnC Test)</h2>
+<p>In this step, we run a standard KnC test and extract the results from the roll sequence to get the force only from the anti roll bar. For this test we turn off the spring and damper so that the only force the testrig has to overcome is due to the anti-roll bar.</p>
+<img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_05.png" alt=""> <h2 id="6">4. Get toe, camber, long. def., lat def. for lookup tables (Jounce &amp; Steer Sweep)</h2>
+<p>In this step, we run a sweep over the entire motion envelope of the wheel so we can create the kinematic tables for the suspension motion. The wheel starts steered all the way to the left and moved all the way down. The following sequence is repeated until the entire steering range is covered:</p>
+<div>
+<ol>
+<li>Move all the way up</li>
+<li>Increase steering slightly</li>
+<li>Move all the way down</li>
+<li>Increase steering slightly</li>
+</ol>
+</div>
+<img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_06.png" alt=""> <h2 id="7">5. Load generated data into Vehicle dataset</h2>
+<p>In this step, we load the generated lookup tables into the Vehicle data structure so we can test them on a full vehicle. The plots below show the lookup tables.</p>
+<img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_07.png" alt=""> <h2 id="8">6. Get damping force from LUT suspension for verification (KnC test)</h2>
+<p>In this step, we test the lookup table suspension with a standard KnC test to obtain the force from the damper. This is obtained to confirm that the lookup table suspension model captures the damping force consistently with the multibody suspension model.</p>
+<img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_08.png" alt=""> <h2 id="9">7. Get spring force from LUT suspension for verification (KnC test)</h2>
+<p>In this step, we test the lookup table suspension with a standard KnC test to obtain the force from the spring. This is obtained to confirm that the lookup table suspension model captures the spring force consistently with the multibody suspension model.</p>
+<img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_09.png" alt=""> <h2 id="11">8. Test LUT suspension on front axle of full vehicle</h2>
+<p>In this step, we test the lookup table suspension in a full vehicle maneuver. Vehicle settings are adjusted to focus the comparison on the front suspension (lookup table vs. multi-link suspension).</p>
+<img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_10.png" alt=""> <h2 id="12">9. Test multi-link suspension on front axle of full vehicle</h2>
+<p>In this step, we test the multi-link suspension in a full vehicle maneuver. Vehicle settings are adjusted to focus the comparison on the front suspension (lookup table vs. multi-link suspension).</p>
+<img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_11.png" alt=""> <h2 id="13">10. Compare results of full vehicle test</h2>
+<p>In this step, we create plots to see how the suspensions compare.</p>
+<img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_12.png" alt=""> <img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_13.png" alt=""> <img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_14.png" alt=""> <img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_15.png" alt=""> <img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_16.png" alt=""> <img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_17.png" alt=""> <img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_18.png" alt=""> <img vspace="5" hspace="5" src="sm_car_test_gen_data_lut_susp_19.png" alt=""> <p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2025a</a>
+<br>
+</p>
+</div>
+<!--
 ##### SOURCE BEGIN #####
 %% Generate Lookup Table Data from Multi-Link Suspension
 %
@@ -748,4 +835,6 @@ linkaxes(ah4,'x')
 % Bring this figure back to the front
 figure(178);
 ##### SOURCE END #####
---></body></html>
+-->
+</body>
+</html>

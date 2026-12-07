@@ -10,7 +10,7 @@
 % tests. We plot data from Simscape Logging in the Simulink Data Inspector
 % to explore the simulation results.
 %
-% Copyright 2018-2025 The MathWorks, Inc.
+% Copyright 2018-2024 The MathWorks, Inc.
 
 %% Step 1: Open Model
 % This can be done from the MATLAB UI, project shortcut, or MATLAB Command
@@ -77,7 +77,7 @@ set(gca,'XLim', [0 30])
 
 %% Step 6: Run simulation with nominal brake request
 % This can be done from Simulink or from the MATLAB command line.
-
+close(h1_sm_car_maneuver)
 sim(mdl)
 
 %% Step 7: Explore simulation results in Simulink Data Inspector

@@ -8,19 +8,19 @@ function Vehicle = sm_car_vehcfg_setSusp(Vehicle,susp_opt,suspFieldName)
 %   <suspension type>   Type of suspension (double wishbone, etc.)
 %   <platform>          Abbreviation for Sedan Hamba "SH", etc.
 %
-% Copyright 2019-2025 The MathWorks, Inc.
+% Copyright 2019-2024 The MathWorks, Inc.
 
 % Load database of vehicle data into local workspace
 VDatabase = evalin('base','VDatabase');
 
 % Check for suspension composed of distance constraints
 constraintSusp = false;
-if(strcmpi(susp_opt,'5CS2LAF_SHL_f'))
+if(strcmpi(susp_opt,'L5SlinkfAlinkfCN_Sedan_HambaLG_f'))
     constraintSusp = true;
-    susp_opt = 'FiveLinkShockFront_Sedan_HambaLG_f';
-elseif(strcmpi(susp_opt,'5CS2LAF_SHL_r'))
+    susp_opt = 'L5SlinkfAlinkr_Sedan_HambaLG_f';
+elseif(strcmpi(susp_opt,'L5SlinkfAlinkfCN_Sedan_HambaLG_r'))
     constraintSusp = true;
-    susp_opt = 'FiveLinkShockFront_Sedan_HambaLG_r';
+    susp_opt = 'L5SlinkfAlinkr_Sedan_HambaLG_r';
 end
 
 % Map database data to correct level in Vehicle data structure
@@ -37,7 +37,7 @@ if(isfield(VDatabase.Linkage,susp_opt))
     
     % Copy Linkage instance data to Vehicle data structure
     Vehicle.Chassis.(suspFieldName).Linkage = VDatabase.Linkage.(susp_opt);
-    if(contains(susp_opt,'Decoupled'))
+    if(contains(susp_opt,'Sdec'))
         Vehicle.Chassis.(suspFieldName).class.Value = 'Decoupled';
     else
         Vehicle.Chassis.(suspFieldName).class.Value = 'Linkage';
@@ -80,7 +80,7 @@ end
 
 % Alter class only to select variant with constraints instead of joints
 if(constraintSusp)
-    Vehicle.Chassis.(suspFieldName).Linkage.class.Value = 'FiveLinkConstraintShockFront';
+    Vehicle.Chassis.(suspFieldName).Linkage.class.Value = 'L5SlinkfAlinkfCN';
 end
 
 % Modify config string to indicate configuration has been modified

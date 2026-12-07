@@ -15,7 +15,7 @@
 %
 % The documentation below shows the steps performed on sm_car.slx.  
 %
-% Copyright 2025 The MathWorks, Inc.
+% Copyright 2025-2026 The MathWorks, Inc.
 
 %% Vehicle Model
 %
@@ -40,9 +40,9 @@ sm_car_config_variants(mdl);
 % set of data provided, that reference point is on the ground at the
 % point midway between where the left and right tires touch the ground.
 %
-% <matlab:open_system('testrig_quarter_car');open_system('testrig_quarter_car/Linkage/FiveLinkShockFront','force'); Open Subsystem>
+% <matlab:open_system('testrig_quarter_car');open_system('testrig_quarter_car/Linkage/L5%20Slinkf%20Alinkr','force'); Open Subsystem>
 
-open_system('sm_car/Vehicle/Vehicle/Chassis/SuspA1/Linkage/Linkage L/FiveLinkShockFront','force');
+open_system('sm_car/Vehicle/Vehicle/Chassis/SuspA1/Linkage/Linkage L/L5 Slinkf Alinkr','force');
 
 %% Define Sets of Values for Parameter Sweep
 %
