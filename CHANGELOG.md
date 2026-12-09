@@ -8,6 +8,10 @@ Release dates are written as `YYYY-MM`.
 > **Compatibility:** Starting with version 3.0, Simscape Vehicle Templates requires 
 MATLAB R2022a or later. Versions before 3.0 are compatible with MATLAB R2018b through R2024a.
 
+## [5.1] - 2026-12
+### Changed
+1. Added "Open in MATLAB Online" button to README.md
+
 ## [5.0] - 2026-12
 
 ### Added
