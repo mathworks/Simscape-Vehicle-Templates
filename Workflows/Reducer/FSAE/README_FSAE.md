@@ -1,4 +1,4 @@
-# **​​Formula Student Vehicle with Simscape&trade;**
+# **Formula Student Vehicle with Simscape&trade;**
 
 This library contains a multibody model of a formula student vehicle 
 with an electric powertrain.  
@@ -12,6 +12,8 @@ You can:
 The templates are designed to be extendable. Create your own variant for any portion 
 of the vehicle model (such as the brakes, suspension, or drivetrain) and you can 
 adjust the libraries so that variant can be selected.
+
+Test Models in MATLAB Online: [![Open in MATLAB Online](https://www.mathworks.com/images/responsive/global/open-in-matlab-online.svg)](https://matlab.mathworks.com/open/github/v1?repo=simscape/Formula-Student-Vehicle-Simscape&project=SSVT_FSAE.prj)
 
 View on File Exchange:  [![View Formula Student Vehicle with Simscape on File Exchange](https://www.mathworks.com/matlabcentral/images/matlab-file-exchange.svg)](https://www.mathworks.com/matlabcentral/fileexchange/172279-formula-student-vehicle-with-simscape)  
 
